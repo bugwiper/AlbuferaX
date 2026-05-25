@@ -75,12 +75,8 @@ dependencies {
 
     // Serialization (for Navigation type-safe args)
     implementation(libs.kotlinx.serialization.json)
+}
 
-    // Tests
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.test.ext.junit)
-    androidTestImplementation(platform(libs.compose.bom))
-    androidTestImplementation(libs.compose.ui.test.junit4)
-    debugImplementation(libs.compose.ui.tooling)
-    debugImplementation(libs.compose.ui.test.manifest)
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
