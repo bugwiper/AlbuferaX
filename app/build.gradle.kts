@@ -73,6 +73,10 @@ dependencies {
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
 
+    // Testing
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+
     // Serialization (for Navigation type-safe args)
     implementation(libs.kotlinx.serialization.json)
 }

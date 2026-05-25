@@ -18,20 +18,20 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 @Singleton
 class UserPreferencesManager @Inject constructor(
     @ApplicationContext private val context: Context
-) {
+) : IUserPreferencesManager {
     private object Keys {
         val DEPOT_SIZE = doublePreferencesKey("depot_size")
         val RISK_PERCENT = doublePreferencesKey("risk_percent")
     }
 
-    val prefsFlow: Flow<UserPrefs> = context.dataStore.data.map { prefs ->
+    override val prefsFlow: Flow<UserPrefs> = context.dataStore.data.map { prefs ->
         UserPrefs(
             depotSize = prefs[Keys.DEPOT_SIZE] ?: 0.0,
             riskPercent = prefs[Keys.RISK_PERCENT] ?: 1.0
         )
     }
 
-    suspend fun save(userPrefs: UserPrefs) {
+    override suspend fun save(userPrefs: UserPrefs) {
         context.dataStore.edit { prefs ->
             prefs[Keys.DEPOT_SIZE] = userPrefs.depotSize
             prefs[Keys.RISK_PERCENT] = userPrefs.riskPercent

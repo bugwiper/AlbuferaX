@@ -3,7 +3,9 @@ package com.albuferax.domain.strategy
 import com.albuferax.domain.model.CalculationInput
 import com.albuferax.domain.model.CalculationResult
 
-class PositionSizingStrategy : CalculationStrategy {
+import javax.inject.Inject
+
+class PositionSizingStrategy @Inject constructor() : CalculationStrategy {
     override val id = "position_sizing_v1"
     override val displayName = "Positionsgröße (Risiko / Delta)"
 
