@@ -7,14 +7,14 @@
 
 ### Calculation
 
-- [ ] **CALC-01**: Nutzer kann aktuellen Kurs, individuellen Stop, Depotgröße (€) und Depotrisiko (%) eingeben
-- [ ] **CALC-02**: App berechnet live (während der Eingabe) die empfohlene Anzahl Anteile: `shares = (depot × risiko%) / (kurs − stop)`
-- [ ] **CALC-03**: App zeigt zusätzlich abgeleitete Werte an: Risikobetrag in € und Positionswert (Kurs × Anteile)
-- [ ] **CALC-04**: App validiert Eingaben: Stop ≥ Kurs wird blockiert mit verständlicher Fehlermeldung; Division-by-zero wird abgefangen
+- [x] **CALC-01**: Nutzer kann aktuellen Kurs, individuellen Stop, Depotgröße (€) und Depotrisiko (%) eingeben
+- [x] **CALC-02**: App berechnet live (während der Eingabe) die empfohlene Anzahl Anteile: `shares = (depot × risiko%) / (kurs − stop)`
+- [x] **CALC-03**: App zeigt zusätzlich abgeleitete Werte an: Risikobetrag in € und Positionswert (Kurs × Anteile)
+- [x] **CALC-04**: App validiert Eingaben: Stop ≥ Kurs wird blockiert mit verständlicher Fehlermeldung; Division-by-zero wird abgefangen
 
 ### Settings
 
-- [ ] **SET-01**: App merkt sich die zuletzt verwendete Depotgröße und das zuletzt verwendete Depotrisiko und füllt sie beim nächsten Start automatisch vor
+- [x] **SET-01**: App merkt sich die zuletzt verwendete Depotgröße und das zuletzt verwendete Depotrisiko und füllt sie beim nächsten Start automatisch vor
 
 ### Persistence
 
@@ -65,11 +65,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CALC-01 | Phase 2 | Pending |
-| CALC-02 | Phase 2 | Pending |
-| CALC-03 | Phase 2 | Pending |
-| CALC-04 | Phase 2 | Pending |
-| SET-01 | Phase 2 | Pending |
+| CALC-01 | Phase 2 | Complete |
+| CALC-02 | Phase 2 | Complete |
+| CALC-03 | Phase 2 | Complete |
+| CALC-04 | Phase 2 | Complete |
+| SET-01 | Phase 2 | Complete |
 | PERSIST-01 | Phase 3 | Pending |
 | PERSIST-02 | Phase 3 | Pending |
 | SHARE-01 | Phase 3 | Pending |

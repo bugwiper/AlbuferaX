@@ -44,7 +44,11 @@ Plans:
   3. When stop is equal to or above entry price, the app shows a clear error and blocks calculation
   4. After closing and reopening the app, last-used account size and risk % are pre-filled automatically
   5. App behaves correctly on a German-locale device (comma decimals parsed without crash)
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [x] 02-01-PLAN.md — CalculatorViewModel + UiState (TDD): live calculation, validation, locale parsing, DataStore persistence
+- [ ] 02-02-PLAN.md — CalculatorScreen composable + NavGraph wiring, human-verify checkpoint
+
 **UI hint**: yes
 
 ### Phase 3: Save, History & Share
@@ -67,5 +71,5 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Architecture | 0/? | Not started | - |
-| 2. Core Calculator | 0/? | Not started | - |
+| 2. Core Calculator | 1/2 | In Progress|  |
 | 3. Save, History & Share | 0/? | Not started | - |
