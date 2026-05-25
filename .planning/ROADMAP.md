@@ -26,7 +26,12 @@
   2. `CalculationStrategy` interface and `PositionSizingStrategy` implementation exist as pure-Kotlin domain objects with no Android dependencies
   3. `AppDatabase` (Room), `CalculationRepository`, and `UserPreferencesManager` (DataStore) are wired via Hilt and injectable into ViewModels
   4. Adding a second calculation strategy requires zero changes to existing ViewModel or UI code
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold: Gradle version catalog, Hilt app entry point, verify build
+- [ ] 01-02-PLAN.md — Domain layer: data models, CalculationStrategy interface, PositionSizingStrategy (TDD)
+- [ ] 01-03-PLAN.md — Data layer + DI: Room, DataStore, CalculationRepository, Hilt AppModule
+
 **UI hint**: yes
 
 ### Phase 2: Core Calculator
