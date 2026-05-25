@@ -1,0 +1,66 @@
+# ROADMAP: AlbuferaX
+
+**Milestone:** v1
+**Granularity:** Coarse
+**Requirements coverage:** 11/11 ✓
+**Created:** 2026-05-25
+
+---
+
+## Phases
+
+- [ ] **Phase 1: Foundation & Architecture** - Project scaffold with domain models, Strategy pattern, DI, and data layer stubs
+- [ ] **Phase 2: Core Calculator** - Working calculator screen with live results, validation, and persistent settings
+- [ ] **Phase 3: Save, History & Share** - Named saves, scrollable history, and Android Share/clipboard export
+
+---
+
+## Phase Details
+
+### Phase 1: Foundation & Architecture
+**Goal**: The app compiles and runs with all architectural layers in place — domain models, Strategy pattern, DI wiring, and data layer stubs — so every subsequent phase builds on a testable, extensible base
+**Depends on**: Nothing
+**Requirements**: ARCH-01
+**Success Criteria** (what must be TRUE):
+  1. App opens in Android Studio and installs on a device/emulator without errors
+  2. `CalculationStrategy` interface and `PositionSizingStrategy` implementation exist as pure-Kotlin domain objects with no Android dependencies
+  3. `AppDatabase` (Room), `CalculationRepository`, and `UserPreferencesManager` (DataStore) are wired via Hilt and injectable into ViewModels
+  4. Adding a second calculation strategy requires zero changes to existing ViewModel or UI code
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 2: Core Calculator
+**Goal**: Users can perform the full position-sizing calculation on their phone, with live feedback, input validation, and pre-filled last-used settings — fully replacing the Excel workflow
+**Depends on**: Phase 1
+**Requirements**: CALC-01, CALC-02, CALC-03, CALC-04, SET-01
+**Success Criteria** (what must be TRUE):
+  1. User enters entry price, stop, account size, and risk % — shares update instantly with each keystroke (no submit button needed)
+  2. User sees risk amount (€) and total position value alongside the share count
+  3. When stop is equal to or above entry price, the app shows a clear error and blocks calculation
+  4. After closing and reopening the app, last-used account size and risk % are pre-filled automatically
+  5. App behaves correctly on a German-locale device (comma decimals parsed without crash)
+**Plans**: TBD
+**UI hint**: yes
+
+### Phase 3: Save, History & Share
+**Goal**: Users can save a calculation by name, browse all saved calculations, and share any entry via the Android Share sheet or clipboard — completing the "replace Excel + share with peers" promise
+**Depends on**: Phase 2
+**Requirements**: PERSIST-01, PERSIST-02, SHARE-01, SHARE-02, SHARE-03
+**Success Criteria** (what must be TRUE):
+  1. User can tap "Save", enter a custom name (e.g. "AAPL breakout Jun-26"), and the calculation appears in a scrollable history list immediately
+  2. Tapping a saved entry opens a detail view showing all inputs and derived results
+  3. User can tap "Share" from the detail view and the Android Share sheet opens with a fully formatted, human-readable text containing all inputs and the result
+  4. User can copy the formatted calculation text to clipboard with one tap
+  5. User can delete a saved calculation (with a confirmation prompt) and it disappears from the list
+**Plans**: TBD
+**UI hint**: yes
+
+---
+
+## Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Foundation & Architecture | 0/? | Not started | - |
+| 2. Core Calculator | 0/? | Not started | - |
+| 3. Save, History & Share | 0/? | Not started | - |
