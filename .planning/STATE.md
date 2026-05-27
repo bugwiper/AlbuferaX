@@ -2,18 +2,18 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-05-25T19:39:08.190Z"
+status: in_progress
+last_updated: "2026-05-27T00:00:00.000Z"
 progress:
   total_phases: 3
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 5
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # STATE: AlbuferaX
 
-**Last updated:** 2026-05-25
+**Last updated:** 2026-05-27
 **Milestone:** v1
 
 ---
@@ -22,22 +22,22 @@ progress:
 
 **Core value:** Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
-**Current focus:** Phase 01 — foundation-architecture
+**Current focus:** Phase 03 — Save, History & Share
 
 ---
 
 ## Current Position
 
-Phase: 2
+Phase: 3
 Plan: Not started
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Phases complete | 0 / 3 |
+| Phases complete | 2 / 3 |
 | Requirements mapped | 11 / 11 |
-| Plans complete | 0 / ? |
+| Plans complete | 5 / 5 |
 
 ---
 
@@ -52,6 +52,9 @@ Plan: Not started
 | Local-only persistence (Room + DataStore) | No sync needed; avoids all backend complexity |
 | Coarse granularity → 3 phases | Small, focused app; phases map to natural delivery boundaries |
 | Merge Save+Share into single Phase 3 | Both depend on persistence; Share is low-complexity addition |
+| shares: Double (not Int) | PositionSizingStrategy returns Double; formatted as "%.0f" in UI |
+| IUserPreferencesManager interface | Enables ViewModel unit tests without Android context |
+| StrategyModule separate from AppModule | @Binds requires abstract class; @Provides requires object |
 
 ### Critical Pitfalls to Remember
 
@@ -64,8 +67,7 @@ Plan: Not started
 
 ### Todos
 
-- [ ] Create Android project in AlbuferaX folder via Android Studio (minSdk 31, Kotlin DSL, Compose)
-- [ ] Verify library versions in `libs.versions.toml` against Google Maven at project creation time
+None.
 
 ### Blockers
 
@@ -75,6 +77,6 @@ None.
 
 ## Session Continuity
 
-Next action: `/gsd-plan-phase 1`
+Next action: `/gsd-plan-phase 3`
 
-**Resume instructions:** Roadmap created, no phases planned yet. Start with Phase 1 to scaffold the project and establish architecture before any feature work.
+**Resume instructions:** Phases 1 and 2 complete. Calculator app is fully functional and verified on-device. Phase 3 adds Save (Room persistence), History screen (LazyColumn), and Share (Android Intent + clipboard). Plan Phase 3 before executing.

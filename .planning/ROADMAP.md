@@ -9,8 +9,8 @@
 
 ## Phases
 
-- [ ] **Phase 1: Foundation & Architecture** - Project scaffold with domain models, Strategy pattern, DI, and data layer stubs
-- [ ] **Phase 2: Core Calculator** - Working calculator screen with live results, validation, and persistent settings
+- [x] **Phase 1: Foundation & Architecture** - Project scaffold with domain models, Strategy pattern, DI, and data layer stubs
+- [x] **Phase 2: Core Calculator** - Working calculator screen with live results, validation, and persistent settings
 - [ ] **Phase 3: Save, History & Share** - Named saves, scrollable history, and Android Share/clipboard export
 
 ---
@@ -28,9 +28,9 @@
   4. Adding a second calculation strategy requires zero changes to existing ViewModel or UI code
 **Plans**: 3 plans
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffold: Gradle version catalog, Hilt app entry point, verify build
-- [ ] 01-02-PLAN.md — Domain layer: data models, CalculationStrategy interface, PositionSizingStrategy (TDD)
-- [ ] 01-03-PLAN.md — Data layer + DI: Room, DataStore, CalculationRepository, Hilt AppModule
+- [x] 01-01-PLAN.md — Project scaffold: Gradle version catalog, Hilt app entry point, verify build
+- [x] 01-02-PLAN.md — Domain layer: data models, CalculationStrategy interface, PositionSizingStrategy (TDD)
+- [x] 01-03-PLAN.md — Data layer + DI: Room, DataStore, CalculationRepository, Hilt AppModule
 
 **UI hint**: yes
 
@@ -47,7 +47,7 @@ Plans:
 **Plans**: 2 plans
 Plans:
 - [x] 02-01-PLAN.md — CalculatorViewModel + UiState (TDD): live calculation, validation, locale parsing, DataStore persistence
-- [ ] 02-02-PLAN.md — CalculatorScreen composable + NavGraph wiring, human-verify checkpoint
+- [x] 02-02-PLAN.md — CalculatorScreen composable + NavGraph wiring, human-verify checkpoint
 
 **UI hint**: yes
 
@@ -70,6 +70,6 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Architecture | 0/? | Not started | - |
-| 2. Core Calculator | 1/2 | In Progress|  |
+| 1. Foundation & Architecture | 3/3 | Complete | 2026-05-25 |
+| 2. Core Calculator | 2/2 | Complete | 2026-05-27 |
 | 3. Save, History & Share | 0/? | Not started | - |
