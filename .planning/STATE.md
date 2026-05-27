@@ -2,8 +2,8 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-05-27T13:44:00.150Z"
+status: complete
+last_updated: "2026-05-27T00:00:00.000Z"
 progress:
   total_phases: 3
   completed_phases: 3
@@ -22,22 +22,29 @@ progress:
 
 **Core value:** Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
-**Current focus:** Phase 03 — Save, History & Share
+**Current focus:** Milestone v1 complete — all 3 phases shipped
 
 ---
 
 ## Current Position
 
-Phase: 3
-Plan: Not started
+Phase: 3 — Complete
+Plan: All complete
+
+## Next Steps
+
+Milestone v1 is done. Consider:
+- Sideload and smoke-test on a real device
+- Tag a release: `git tag v1.0.0`
+- Plan a v1.1 milestone for additional features if desired
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Phases complete | 2 / 3 |
+| Phases complete | 3 / 3 |
 | Requirements mapped | 11 / 11 |
-| Plans complete | 5 / 5 |
+| Plans complete | 8 / 8 |
 
 ---
 
@@ -79,4 +86,4 @@ None.
 
 Next action: `/gsd-plan-phase 3`
 
-**Resume instructions:** Phases 1 and 2 complete. Calculator app is fully functional and verified on-device. Phase 3 adds Save (Room persistence), History screen (LazyColumn), and Share (Android Intent + clipboard). Plan Phase 3 before executing.
+**Resume instructions:** All phases complete. AlbuferaX v1 milestone shipped. App supports full position-sizing calculation, named saves, history browsing, and Android Share/clipboard export.
