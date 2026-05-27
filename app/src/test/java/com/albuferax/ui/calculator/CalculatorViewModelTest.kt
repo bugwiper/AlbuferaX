@@ -44,7 +44,9 @@ class CalculatorViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private fun createViewModel() = CalculatorViewModel(strategy, fakePrefsManager)
+    private val fakeRepository = FakeCalcRepository()
+
+    private fun createViewModel() = CalculatorViewModel(strategy, fakePrefsManager, fakeRepository)
 
     // Test 1 — Happy path
     @Test

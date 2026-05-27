@@ -15,18 +15,20 @@ import javax.inject.Singleton
 class CalculationRepository @Inject constructor(
     private val dao: SavedCalculationDao,
     private val prefsManager: UserPreferencesManager
-) {
+) : ICalculationRepository {
     // --- Saved Calculations ---
 
-    fun getAllSaved(): Flow<List<SavedCalculationEntity>> = dao.getAll()
+    override fun getAllSaved(): Flow<List<SavedCalculationEntity>> = dao.getAll()
 
-    suspend fun saveCalculation(
+    override suspend fun saveCalculation(
         name: String,
         input: CalculationInput,
         result: CalculationResult.Success
     ): Long = dao.insert(result.toEntity(name, input))
 
-    suspend fun deleteById(id: Long) = dao.deleteById(id)
+    override suspend fun deleteById(id: Long) = dao.deleteById(id)
+
+    override suspend fun getById(id: Long): SavedCalculationEntity? = dao.getById(id)
 
     // --- User Preferences (last-used depot size + risk %) ---
 

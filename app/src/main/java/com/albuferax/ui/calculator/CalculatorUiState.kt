@@ -8,5 +8,8 @@ data class CalculatorUiState(
     val depotGroesse: String = "",
     val depotRisiko: String = "",
     val result: CalculationResult? = null,   // null = incomplete inputs, show greyed card
-    val stopError: String? = null            // non-null = show inline error under Stop field
+    val stopError: String? = null,           // non-null = show inline error under Stop field
+    val showSaveInput: Boolean = false,
+    val saveNameInput: String = "",
+    val savedSnackbar: Boolean = false
 )
