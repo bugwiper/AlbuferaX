@@ -6,13 +6,19 @@ import androidx.activity.compose.setContent
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.albuferax.ui.calculator.CalculatorScreen
+import com.albuferax.ui.detail.DetailScreen
 import com.albuferax.ui.theme.AlbuferaXTheme
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.serialization.Serializable
 
 object Screen {
     const val CALCULATOR = "calculator"
 }
+
+@Serializable
+data class DetailRoute(val calculationId: Long)
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -27,10 +33,13 @@ class MainActivity : ComponentActivity() {
                 ) {
                     composable(Screen.CALCULATOR) {
                         CalculatorScreen(
-                            onNavigateToDetail = { /* Phase 3 detail screen: plan 03-03 */ }
+                            onNavigateToDetail = { id -> navController.navigate(DetailRoute(id)) }
                         )
                     }
-                    // Phase 3 will add: composable(Screen.DETAIL) { ... }
+                    composable<DetailRoute> { backStackEntry ->
+                        val route: DetailRoute = backStackEntry.toRoute()
+                        DetailScreen(onNavigateBack = { navController.popBackStack() })
+                    }
                 }
             }
         }
