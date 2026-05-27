@@ -61,7 +61,12 @@ Plans:
   3. User can tap "Share" from the detail view and the Android Share sheet opens with a fully formatted, human-readable text containing all inputs and the result
   4. User can copy the formatted calculation text to clipboard with one tap
   5. User can delete a saved calculation (with a confirmation prompt) and it disappears from the list
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 03-01-PLAN.md — ViewModel layer: CalculatorViewModel save extension + HistoryViewModel + DetailViewModel (TDD)
+- [ ] 03-02-PLAN.md — CalculatorScreen additions + HistoryBottomSheet composable
+- [ ] 03-03-PLAN.md — DetailScreen + NavGraph wiring + human-verify checkpoint
+
 **UI hint**: yes
 
 ---
