@@ -63,7 +63,7 @@ Plans:
   5. User can delete a saved calculation (with a confirmation prompt) and it disappears from the list
 **Plans**: 3 plans
 Plans:
-- [ ] 03-01-PLAN.md — ViewModel layer: CalculatorViewModel save extension + HistoryViewModel + DetailViewModel (TDD)
+- [x] 03-01-PLAN.md — ViewModel layer: CalculatorViewModel save extension + HistoryViewModel + DetailViewModel (TDD)
 - [ ] 03-02-PLAN.md — CalculatorScreen additions + HistoryBottomSheet composable
 - [ ] 03-03-PLAN.md — DetailScreen + NavGraph wiring + human-verify checkpoint
 
@@ -77,4 +77,4 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation & Architecture | 3/3 | Complete | 2026-05-25 |
 | 2. Core Calculator | 2/2 | Complete | 2026-05-27 |
-| 3. Save, History & Share | 0/? | Not started | - |
+| 3. Save, History & Share | 1/3 | In Progress|  |
