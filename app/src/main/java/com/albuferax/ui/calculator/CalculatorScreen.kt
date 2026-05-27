@@ -1,5 +1,6 @@
 package com.albuferax.ui.calculator
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,16 +13,24 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
@@ -32,17 +41,34 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.ui.history.HistoryBottomSheet
+import com.albuferax.ui.history.HistoryViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CalculatorScreen(viewModel: CalculatorViewModel = hiltViewModel()) {
+fun CalculatorScreen(
+    onNavigateToDetail: (Long) -> Unit = {},
+    viewModel: CalculatorViewModel = hiltViewModel(),
+    historyViewModel: HistoryViewModel = hiltViewModel()
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
+    val snackbarHostState = remember { SnackbarHostState() }
+    var showHistory by remember { mutableStateOf(false) }
+
+    // Show snackbar when savedSnackbar becomes true
+    LaunchedEffect(uiState.savedSnackbar) {
+        if (uiState.savedSnackbar) {
+            snackbarHostState.showSnackbar("Gespeichert ✓")
+            viewModel.onSnackbarShown()
+        }
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(title = { Text("AlbuferaX") })
-        }
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -149,7 +175,58 @@ fun CalculatorScreen(viewModel: CalculatorViewModel = hiltViewModel()) {
                     }
                 }
             }
+
+            // Action buttons — shown only when result is Success
+            AnimatedVisibility(visible = isResultValid) {
+                Column {
+                    Spacer(Modifier.height(12.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = { viewModel.onSpeichernClicked() },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Speichern")
+                        }
+                        OutlinedButton(
+                            onClick = { showHistory = true },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Verlauf")
+                        }
+                    }
+                }
+            }
+
+            // Inline save name input
+            AnimatedVisibility(visible = uiState.showSaveInput) {
+                Column {
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = uiState.saveNameInput,
+                        onValueChange = { viewModel.onSaveNameChanged(it) },
+                        label = { Text("Name") },
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(
+                            onDone = { viewModel.saveCurrentCalculation(uiState.saveNameInput) }
+                        ),
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
         }
+    }
+
+    // History bottom sheet
+    if (showHistory) {
+        HistoryBottomSheet(
+            onDismiss = { showHistory = false },
+            onNavigateToDetail = onNavigateToDetail,
+            historyViewModel = historyViewModel
+        )
     }
 }
 

@@ -26,9 +26,11 @@ class MainActivity : ComponentActivity() {
                     startDestination = Screen.CALCULATOR
                 ) {
                     composable(Screen.CALCULATOR) {
-                        CalculatorScreen()
+                        CalculatorScreen(
+                            onNavigateToDetail = { /* Phase 3 detail screen: plan 03-03 */ }
+                        )
                     }
-                    // Phase 3 will add: composable(Screen.HISTORY) { ... }
+                    // Phase 3 will add: composable(Screen.DETAIL) { ... }
                 }
             }
         }
