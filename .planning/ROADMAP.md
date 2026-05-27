@@ -11,7 +11,7 @@
 
 - [x] **Phase 1: Foundation & Architecture** - Project scaffold with domain models, Strategy pattern, DI, and data layer stubs
 - [x] **Phase 2: Core Calculator** - Working calculator screen with live results, validation, and persistent settings
-- [ ] **Phase 3: Save, History & Share** - Named saves, scrollable history, and Android Share/clipboard export
+- [x] **Phase 3: Save, History & Share** - Named saves, scrollable history, and Android Share/clipboard export (completed 2026-05-27)
 
 ---
 
@@ -64,8 +64,8 @@ Plans:
 **Plans**: 3 plans
 Plans:
 - [x] 03-01-PLAN.md — ViewModel layer: CalculatorViewModel save extension + HistoryViewModel + DetailViewModel (TDD)
-- [ ] 03-02-PLAN.md — CalculatorScreen additions + HistoryBottomSheet composable
-- [ ] 03-03-PLAN.md — DetailScreen + NavGraph wiring + human-verify checkpoint
+- [x] 03-02-PLAN.md — CalculatorScreen additions + HistoryBottomSheet composable
+- [x] 03-03-PLAN.md — DetailScreen + NavGraph wiring + human-verify checkpoint
 
 **UI hint**: yes
 
@@ -77,4 +77,4 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Foundation & Architecture | 3/3 | Complete | 2026-05-25 |
 | 2. Core Calculator | 2/2 | Complete | 2026-05-27 |
-| 3. Save, History & Share | 1/3 | In Progress|  |
+| 3. Save, History & Share | 3/3 | Complete   | 2026-05-27 |
