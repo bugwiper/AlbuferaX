@@ -24,7 +24,7 @@ object AppModule {
         AppDatabase::class.java,
         "albuferax.db"
     )
-        .fallbackToDestructiveMigration() // DEV ONLY — replace with Migration() before Phase 3 delivery
+        .addMigrations(AppDatabase.MIGRATION_1_2)
         .build()
 
     @Provides

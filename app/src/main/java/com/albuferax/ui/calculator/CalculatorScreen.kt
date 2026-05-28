@@ -2,6 +2,7 @@ package com.albuferax.ui.calculator
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,20 +10,33 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -31,8 +45,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -41,8 +57,20 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.domain.model.PriceStatus
 import com.albuferax.ui.history.HistoryBottomSheet
 import com.albuferax.ui.history.HistoryViewModel
+
+private fun formatPriceTimestamp(timestamp: Long): String {
+    val cal = java.util.Calendar.getInstance().apply { timeInMillis = timestamp }
+    val todayCal = java.util.Calendar.getInstance()
+    return if (cal.get(java.util.Calendar.DAY_OF_YEAR) == todayCal.get(java.util.Calendar.DAY_OF_YEAR) &&
+               cal.get(java.util.Calendar.YEAR) == todayCal.get(java.util.Calendar.YEAR)) {
+        java.text.SimpleDateFormat("HH:mm", java.util.Locale.GERMANY).format(timestamp)
+    } else {
+        java.text.SimpleDateFormat("dd.MM. HH:mm", java.util.Locale.GERMANY).format(timestamp)
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,6 +105,54 @@ fun CalculatorScreen(
                 .padding(horizontal = 16.dp, vertical = 8.dp)
                 .verticalScroll(rememberScrollState())
         ) {
+            // Search field
+            Box {
+                OutlinedTextField(
+                    value = uiState.searchQuery,
+                    onValueChange = { viewModel.onSearchQueryChanged(it) },
+                    label = { Text("Wertpapier suchen") },
+                    placeholder = { Text("z.B. Apple oder AAPL") },
+                    trailingIcon = {
+                        if (uiState.linkedSymbol != null) {
+                            IconButton(onClick = { viewModel.onClearSymbol() }) {
+                                Icon(Icons.Default.Clear, contentDescription = "Symbol entfernen")
+                            }
+                        }
+                    },
+                    readOnly = uiState.linkedSymbol != null,
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                DropdownMenu(
+                    expanded = uiState.searchResults.isNotEmpty() && uiState.linkedSymbol == null,
+                    onDismissRequest = { viewModel.onSearchQueryChanged("") },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    uiState.searchResults.forEach { result ->
+                        DropdownMenuItem(
+                            text = {
+                                Column {
+                                    Text(
+                                        "${result.symbol}  ${result.exchange}",
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Text(result.name, style = MaterialTheme.typography.bodySmall)
+                                    Text(
+                                        result.type,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.outline
+                                    )
+                                }
+                            },
+                            onClick = { viewModel.onSymbolSelected(result) }
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
             // Field 1: Kurs
             OutlinedTextField(
                 value = uiState.kurs,
@@ -92,6 +168,50 @@ fun CalculatorScreen(
                 ),
                 modifier = Modifier.fillMaxWidth()
             )
+
+            // Price status badge + refresh button
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                val status = uiState.priceStatus
+                val badgeLabel: String
+                val badgeColor: Color
+                val badgeIcon: androidx.compose.ui.graphics.vector.ImageVector?
+                when (status) {
+                    is PriceStatus.Manuell -> {
+                        badgeLabel = "Manuell"
+                        badgeColor = MaterialTheme.colorScheme.surfaceVariant
+                        badgeIcon = null
+                    }
+                    is PriceStatus.Synchronisiert -> {
+                        badgeLabel = "Synchronisiert · ${formatPriceTimestamp(status.timestamp)}"
+                        badgeColor = Color(0xFF1B5E20).copy(alpha = 0.12f)
+                        badgeIcon = Icons.Default.CheckCircle
+                    }
+                    is PriceStatus.Veraltet -> {
+                        badgeLabel = "Veraltet · ${formatPriceTimestamp(status.timestamp)}"
+                        badgeColor = Color(0xFFF57F17).copy(alpha = 0.12f)
+                        badgeIcon = Icons.Default.Warning
+                    }
+                }
+                SuggestionChip(
+                    onClick = {},
+                    label = { Text(badgeLabel, style = MaterialTheme.typography.labelSmall) },
+                    icon = badgeIcon?.let { icon -> { Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp)) } },
+                    colors = SuggestionChipDefaults.suggestionChipColors(containerColor = badgeColor),
+                    modifier = Modifier.weight(1f)
+                )
+                AnimatedVisibility(visible = uiState.linkedSymbol != null) {
+                    if (uiState.isLoadingPrice) {
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp).padding(start = 8.dp))
+                    } else {
+                        IconButton(onClick = { viewModel.onRefreshClicked() }) {
+                            Icon(Icons.Default.Refresh, contentDescription = "Kurs aktualisieren")
+                        }
+                    }
+                }
+            }
 
             Spacer(Modifier.height(8.dp))
 

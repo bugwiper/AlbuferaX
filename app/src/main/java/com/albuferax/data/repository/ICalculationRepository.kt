@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface ICalculationRepository {
     fun getAllSaved(): Flow<List<SavedCalculationEntity>>
-    suspend fun saveCalculation(name: String, input: CalculationInput, result: CalculationResult.Success): Long
+    suspend fun saveCalculation(name: String, input: CalculationInput, result: CalculationResult.Success, symbol: String? = null): Long
     suspend fun deleteById(id: Long)
     suspend fun getById(id: Long): SavedCalculationEntity?
 }

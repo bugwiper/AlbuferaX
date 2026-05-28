@@ -17,7 +17,9 @@ data class SavedCalculationEntity(
     val shares: Double,
     val riskAmount: Double,
     val positionValue: Double,
-    val savedAt: Long = System.currentTimeMillis()
+    val savedAt: Long = System.currentTimeMillis(),
+    val symbol: String? = null,
+    val priceTimestamp: Long? = null,
 )
 
 // Mapper: entity → domain (used in Repository)
@@ -31,7 +33,9 @@ fun SavedCalculationEntity.toDomain(): Pair<String, CalculationResult.Success> =
 // Mapper: domain → entity (used in Repository when saving)
 fun CalculationResult.Success.toEntity(
     name: String,
-    input: CalculationInput
+    input: CalculationInput,
+    symbol: String? = null,
+    priceTimestamp: Long? = null
 ): SavedCalculationEntity = SavedCalculationEntity(
     name = name,
     currentPrice = input.currentPrice,
@@ -40,5 +44,7 @@ fun CalculationResult.Success.toEntity(
     riskPercent = input.riskPercent,
     shares = shares,
     riskAmount = riskAmount,
-    positionValue = positionValue
+    positionValue = positionValue,
+    symbol = symbol,
+    priceTimestamp = priceTimestamp,
 )

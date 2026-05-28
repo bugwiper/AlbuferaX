@@ -94,7 +94,7 @@ class CalculatorViewModel @Inject constructor(
         val result = _uiState.value.result as? CalculationResult.Success ?: return
         val input = buildCurrentInput() ?: return
         viewModelScope.launch {
-            repository.saveCalculation(name, input, result)
+            repository.saveCalculation(name, input, result, symbol = _uiState.value.linkedSymbol)
             _uiState.update {
                 it.copy(showSaveInput = false, saveNameInput = "", savedSnackbar = true)
             }
