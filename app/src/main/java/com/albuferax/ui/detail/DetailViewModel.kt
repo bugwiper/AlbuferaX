@@ -44,9 +44,10 @@ data class DetailUiState(
 class DetailViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val repository: ICalculationRepository,
-    private val quoteRepository: IQuoteRepository,
-    val nowMs: () -> Long = System::currentTimeMillis
+    private val quoteRepository: IQuoteRepository
 ) : ViewModel() {
+
+    internal var nowMs: () -> Long = System::currentTimeMillis
 
     private val calculationId: Long = checkNotNull(savedStateHandle["calculationId"])
 
