@@ -1,6 +1,8 @@
 package com.albuferax.ui.calculator
 
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.domain.model.PriceStatus
+import com.albuferax.domain.model.SearchResult
 
 data class CalculatorUiState(
     val kurs: String = "",
@@ -11,5 +13,11 @@ data class CalculatorUiState(
     val stopError: String? = null,           // non-null = show inline error under Stop field
     val showSaveInput: Boolean = false,
     val saveNameInput: String = "",
-    val savedSnackbar: Boolean = false
+    val savedSnackbar: Boolean = false,
+    val linkedSymbol: String? = null,
+    val priceStatus: PriceStatus = PriceStatus.Manuell,
+    val searchQuery: String = "",
+    val searchResults: List<SearchResult> = emptyList(),
+    val isSearching: Boolean = false,
+    val isLoadingPrice: Boolean = false,
 )

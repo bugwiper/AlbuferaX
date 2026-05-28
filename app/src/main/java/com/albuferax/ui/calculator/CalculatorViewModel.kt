@@ -3,12 +3,17 @@ package com.albuferax.ui.calculator
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.albuferax.data.local.prefs.IUserPreferencesManager
+import com.albuferax.data.remote.IQuoteRepository
 import com.albuferax.data.repository.ICalculationRepository
 import com.albuferax.domain.model.CalculationInput
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.domain.model.PriceStatus
+import com.albuferax.domain.model.SearchResult
 import com.albuferax.domain.model.UserPrefs
 import com.albuferax.domain.strategy.CalculationStrategy
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,8 +28,12 @@ private fun Double.toPlainString() = toBigDecimal().stripTrailingZeros().toPlain
 class CalculatorViewModel @Inject constructor(
     private val strategy: CalculationStrategy,
     private val prefsManager: IUserPreferencesManager,
-    private val repository: ICalculationRepository
+    private val repository: ICalculationRepository,
+    private val quoteRepository: IQuoteRepository
 ) : ViewModel() {
+
+    internal var nowMs: () -> Long = { System.currentTimeMillis() }
+    private var searchJob: Job? = null
 
     private val _uiState = MutableStateFlow(CalculatorUiState())
     val uiState: StateFlow<CalculatorUiState> = _uiState.asStateFlow()
@@ -44,7 +53,13 @@ class CalculatorViewModel @Inject constructor(
     }
 
     fun onKursChanged(value: String) {
-        _uiState.update { it.copy(kurs = value) }
+        _uiState.update { state ->
+            if (state.linkedSymbol != null) {
+                state.copy(kurs = value, linkedSymbol = null, priceStatus = PriceStatus.Manuell)
+            } else {
+                state.copy(kurs = value)
+            }
+        }
         recalculate()
     }
 
@@ -88,6 +103,74 @@ class CalculatorViewModel @Inject constructor(
 
     fun onSnackbarShown() {
         _uiState.update { it.copy(savedSnackbar = false) }
+    }
+
+    fun onSearchQueryChanged(query: String) {
+        searchJob?.cancel()
+        _uiState.update { it.copy(searchQuery = query) }
+        if (query.isBlank()) {
+            _uiState.update { it.copy(searchResults = emptyList(), isSearching = false) }
+            return
+        }
+        _uiState.update { it.copy(isSearching = true) }
+        searchJob = viewModelScope.launch(Dispatchers.IO) {
+            kotlinx.coroutines.delay(300)
+            val results = try { quoteRepository.searchSymbol(query) } catch (_: Exception) { emptyList() }
+            _uiState.update { it.copy(searchResults = results, isSearching = false) }
+        }
+    }
+
+    fun onSymbolSelected(result: SearchResult) {
+        viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(isLoadingPrice = true) }
+            val price = try { quoteRepository.fetchPrice(result.symbol) } catch (_: Exception) { null }
+            if (price != null) {
+                _uiState.update { state ->
+                    state.copy(
+                        kurs = price.toString(),
+                        linkedSymbol = result.symbol,
+                        priceStatus = PriceStatus.Synchronisiert(nowMs()),
+                        searchQuery = "${result.symbol} \u2013 ${result.name}",
+                        searchResults = emptyList(),
+                        isLoadingPrice = false
+                    )
+                }
+                recalculate()
+            } else {
+                _uiState.update { it.copy(isLoadingPrice = false) }
+            }
+        }
+    }
+
+    fun onClearSymbol() {
+        _uiState.update {
+            it.copy(
+                linkedSymbol = null,
+                priceStatus = PriceStatus.Manuell,
+                searchQuery = "",
+                searchResults = emptyList()
+            )
+        }
+    }
+
+    fun onRefreshClicked() {
+        val symbol = _uiState.value.linkedSymbol ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            _uiState.update { it.copy(isLoadingPrice = true) }
+            val price = try { quoteRepository.fetchPrice(symbol) } catch (_: Exception) { null }
+            if (price != null) {
+                _uiState.update {
+                    it.copy(
+                        kurs = price.toString(),
+                        priceStatus = PriceStatus.Synchronisiert(nowMs()),
+                        isLoadingPrice = false
+                    )
+                }
+                recalculate()
+            } else {
+                _uiState.update { it.copy(isLoadingPrice = false) }
+            }
+        }
     }
 
     private fun buildCurrentInput(): CalculationInput? {
