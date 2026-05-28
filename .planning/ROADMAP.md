@@ -1,17 +1,25 @@
 # ROADMAP: AlbuferaX
 
-**Milestone:** v1
+**Current Milestone:** v2 — Live-Kurse & Wertpapiersuche
+**Previous Milestone:** v1 — Complete (2026-05-27)
 **Granularity:** Coarse
-**Requirements coverage:** 11/11 ✓
-**Created:** 2026-05-25
+**Requirements coverage (v2):** 7/7 ✓
+**Updated:** 2026-05-28
 
 ---
 
-## Phases
+## Milestone v1 — Complete
 
 - [x] **Phase 1: Foundation & Architecture** - Project scaffold with domain models, Strategy pattern, DI, and data layer stubs
 - [x] **Phase 2: Core Calculator** - Working calculator screen with live results, validation, and persistent settings
-- [x] **Phase 3: Save, History & Share** - Named saves, scrollable history, and Android Share/clipboard export (completed 2026-05-27)
+- [x] **Phase 3: Save, History & Share** - Named saves, scrollable history, detail view, delete, and Android Share/clipboard export (completed 2026-05-27)
+
+---
+
+## Milestone v2 — Live-Kurse & Wertpapiersuche
+
+- [ ] **Phase 4: Stock Search & Live Price** - Yahoo Finance API integration: symbol search, current price fetch, price status indicator, refresh button
+- [ ] **Phase 5: Quote in History & Edit** - Symbol persistence in saved calculations, price update from detail view, inline editing of saved calculation fields
 
 ---
 
@@ -71,10 +79,46 @@ Plans:
 
 ---
 
+### Phase 4: Stock Search & Live Price
+**Goal**: Users can search for any security by name or ticker and have the current price auto-filled into the calculator, with a clear visual indicator showing whether the price is manual, freshly synced, or stale — fully replacing the need to look up prices separately
+**Depends on**: Phase 3
+**Requirements**: QUOTE-01, QUOTE-02, QUOTE-03, QUOTE-04
+**Success Criteria** (what must be TRUE):
+  1. User types a company name or symbol into a search field and sees a result list with symbol, name, and exchange (Yahoo Finance API, no API key)
+  2. Selecting a result fills the price field with the current market price; the symbol is stored internally
+  3. The price field shows one of three status badges: **Manuell** (no symbol or modified after sync) | **Synchronisiert** (API price ≤ 15 min old, timestamp shown) | **Veraltet** (API price > 15 min old, timestamp + warning)
+  4. A refresh button appears when a symbol is linked; tapping it re-fetches the price and updates the timestamp
+  5. Manually editing the price field after a sync switches the status to **Manuell**
+**Plans**: 3 plans
+Plans:
+- [ ] 04-01-PLAN.md — Domain models + OkHttp + QuoteRepository + Hilt wiring
+- [ ] 04-02-PLAN.md — CalculatorViewModel + UiState extension (TDD: search, quote, refresh, clear)
+- [ ] 04-03-PLAN.md — Room migration v1→v2 + symbol persistence + CalculatorScreen UI + human-verify
+
+**UI hint**: yes
+
+### Phase 5: Quote in History & Inline Edit
+**Goal**: Saved calculations remember their linked security, can be refreshed to the latest price from the detail view, and all editable fields (name, stop, depot size, risk) can be updated inline — making the history genuinely useful for live position management
+**Depends on**: Phase 4
+**Requirements**: QUOTE-05, QUOTE-06, EDIT-01
+**Success Criteria** (what must be TRUE):
+  1. A saved calculation with a linked symbol shows the symbol and last-sync timestamp in the detail view
+  2. Tapping "Kurs aktualisieren" in the detail view fetches the current price, recalculates shares/risk/value, and persists the result
+  3. User can edit the name of a saved calculation inline and save it
+  4. User can edit stop, depot size, and risk % in the detail view; results recalculate live and are saved on confirm
+  5. The price status indicator (Manuell / Synchronisiert / Veraltet) is also visible in the detail view
+**Plans**: TBD during planning
+
+**UI hint**: yes
+
+---
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Architecture | 3/3 | Complete | 2026-05-25 |
 | 2. Core Calculator | 2/2 | Complete | 2026-05-27 |
-| 3. Save, History & Share | 3/3 | Complete   | 2026-05-27 |
+| 3. Save, History & Share | 3/3 | Complete | 2026-05-27 |
+| 4. Stock Search & Live Price | 0/TBD | Pending | — |
+| 5. Quote in History & Inline Edit | 0/TBD | Pending | — |
