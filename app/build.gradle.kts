@@ -81,6 +81,9 @@ dependencies {
 
     // Serialization (for Navigation type-safe args)
     implementation(libs.kotlinx.serialization.json)
+
+    // OkHttp
+    implementation(libs.okhttp)
 }
 
 ksp {

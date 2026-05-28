@@ -18,44 +18,57 @@
 
 ### Persistence
 
-- [ ] **PERSIST-01**: Nutzer kann eine abgeschlossene Berechnung unter einem individuellen Namen abspeichern
-- [ ] **PERSIST-02**: Nutzer kann alle gespeicherten Berechnungen in einer scrollbaren Liste einsehen
+- [x] **PERSIST-01**: Nutzer kann eine abgeschlossene Berechnung unter einem individuellen Namen abspeichern
+- [x] **PERSIST-02**: Nutzer kann alle gespeicherten Berechnungen in einer scrollbaren Liste einsehen
 
 ### Share
 
-- [ ] **SHARE-01**: Nutzer kann eine gespeicherte Berechnung über die Android-Share-Funktion teilen (WhatsApp, Mail, Telegram, etc.)
-- [ ] **SHARE-02**: Geteilter Text enthält alle Eingaben und das Ergebnis in vollständig formatierter, lesbarer Form
-- [ ] **SHARE-03**: Nutzer kann eine gespeicherte Berechnung direkt in die Zwischenablage kopieren
+- [x] **SHARE-01**: Nutzer kann eine gespeicherte Berechnung über die Android-Share-Funktion teilen (WhatsApp, Mail, Telegram, etc.)
+- [x] **SHARE-02**: Geteilter Text enthält alle Eingaben und das Ergebnis in vollständig formatierter, lesbarer Form
+- [x] **SHARE-03**: Nutzer kann eine gespeicherte Berechnung direkt in die Zwischenablage kopieren
 
 ### Architecture
 
-- [ ] **ARCH-01**: Kalkulationslogik ist hinter einem Strategy-Interface abstrahiert, sodass neue Berechnungsmethoden ohne Änderungen am bestehenden Code hinzugefügt werden können
+- [x] **ARCH-01**: Kalkulationslogik ist hinter einem Strategy-Interface abstrahiert, sodass neue Berechnungsmethoden ohne Änderungen am bestehenden Code hinzugefügt werden können
 
 ## v2 Requirements
 
-### Persistence
+**Milestone:** v2 — Live-Kurse & Wertpapiersuche
+**Defined:** 2026-05-28
 
-- **PERSIST-V2-01**: Nutzer kann gespeicherte Berechnungen löschen
-- **PERSIST-V2-02**: Nutzer kann eine gespeicherte Berechnung in einer Detailansicht öffnen
+### Quote / Kurslookup
 
-### Calculation
+- [ ] **QUOTE-01**: Nutzer kann im Kalkulator-Screen nach einem Wertpapier suchen (Name oder Symbol, z.B. "Apple" oder "AAPL") und erhält eine Trefferliste mit Symbol, Name und Börsenplatz — via Yahoo Finance API (keine Registrierung)
+- [ ] **QUOTE-02**: Nutzer kann ein Suchergebnis auswählen; der aktuelle Kurs wird in das Preisfeld übernommen, das interne Symbol (z.B. `SAP.DE`) wird gespeichert. Das Preisfeld bleibt manuell editierbar.
+- [ ] **QUOTE-03**: Das Preisfeld zeigt einen Status-Indikator an: **Manuell** (kein Symbol / Wert nach Sync geändert) | **Synchronisiert** (Kurs aus API, ≤ 15 Min alt, Timestamp sichtbar) | **Veraltet** (Kurs aus API, > 15 Min alt, Timestamp + Warnung)
+- [ ] **QUOTE-04**: Ist ein Symbol im Kalkulator verknüpft, erscheint ein Refresh-Button um den Kurs erneut abzurufen und den Timestamp zu aktualisieren
+- [ ] **QUOTE-05**: Wird eine Berechnung gespeichert während ein Symbol verknüpft ist, wird das Symbol mit der Berechnung persistiert
+- [ ] **QUOTE-06**: In der Detailansicht einer gespeicherten Berechnung mit verknüpftem Symbol gibt es einen "Kurs aktualisieren"-Button, der den aktuellen Kurs abruft und die Berechnung aktualisiert
 
-- **CALC-V2-01**: Anteile werden auf ganze Zahlen gerundet (Toggle für Nutzer mit europäischen Brokern ohne Fractional Shares)
-- **CALC-V2-02**: Risk/Reward-Ratio als optionales Eingabefeld (Zielkurs eingeben → R:R-Ratio wird angezeigt)
-- **CALC-V2-03**: Fixbetrag-Modus: Nutzer gibt statt Depotgröße+Risiko% direkt einen absoluten Risikobetrag in € ein
+### Edit / Nachträgliche Bearbeitung
 
-### UX
+- [ ] **EDIT-01**: Nutzer kann in der Detailansicht einer gespeicherten Berechnung Name, Stop, Depotgröße und Depotrisiko nachträglich bearbeiten; die Ergebnisse werden live neu berechnet und gespeichert
 
+### Backlog (noch kein Milestone)
+
+- **PERSIST-V2-01**: ✅ Implementiert in Phase 3 (Lösch-Funktion mit Bestätigung)
+- **PERSIST-V2-02**: ✅ Implementiert in Phase 3 (Detailansicht)
+- **CALC-V2-01**: Anteile auf ganze Zahlen runden (Toggle für Broker ohne Fractional Shares)
+- **CALC-V2-02**: Risk/Reward-Ratio (Zielkurs eingeben → R:R-Ratio)
+- **CALC-V2-03**: Fixbetrag-Modus (absoluter Risikobetrag in € statt Depot+Risiko%)
 - **UX-V2-01**: Dark Mode / Material You Dynamic Color
-- **UX-V2-02**: Zweite Berechnungsmethode (z.B. Kelly-Criterion oder fixer €-Betrag)
+- **UX-V2-02**: Zweite Berechnungsmethode (z.B. Kelly-Criterion)
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
 | Cloud-Sync / Konto-System | Nicht benötigt — lokale Nutzung reicht; erhöht Komplexität massiv |
-| Bearbeiten gespeicherter Berechnungen | Nur lesen & teilen gewünscht; Edit-Flow erhöht UI-Komplexität |
-| Echtzeit-Kursdaten / Broker-Anbindung | Kurse werden manuell eingegeben; API-Integration ist anderer Scope |
+| Bearbeiten des Wertpapiersymbols per Freitext | Symbol nur per Suche wählbar — Tippfehler-Schutz und saubere API-Verknüpfung |
+| Automatische Hintergrund-Synchronisierung | Kein Background-Service; Nutzer triggert Kurs-Abruf manuell |
+| Kurs-Charts / historische Daten | Trading-App, kein Charting-Tool |
+| Portfolio-Tracking (mehrere Positionen gleichzeitig) | Außerhalb des Core Value |
+| Echtzeit-Streaming (WebSocket) | HTTP-Polling reicht für die Nutzungsfrequenz |
 | iOS-Version | Nur Android |
 | Play Store Veröffentlichung | Sideloading via Android Studio reicht für den Nutzer |
 
@@ -70,9 +83,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CALC-03 | Phase 2 | Complete |
 | CALC-04 | Phase 2 | Complete |
 | SET-01 | Phase 2 | Complete |
-| PERSIST-01 | Phase 3 | Pending |
-| PERSIST-02 | Phase 3 | Pending |
-| SHARE-01 | Phase 3 | Pending |
-| SHARE-02 | Phase 3 | Pending |
-| SHARE-03 | Phase 3 | Pending |
-| ARCH-01 | Phase 1 | Pending |
+| PERSIST-01 | Phase 3 | Complete |
+| PERSIST-02 | Phase 3 | Complete |
+| SHARE-01 | Phase 3 | Complete |
+| SHARE-02 | Phase 3 | Complete |
+| SHARE-03 | Phase 3 | Complete |
+| ARCH-01 | Phase 1 | Complete |
+| QUOTE-01 | Phase 4 | Pending |
+| QUOTE-02 | Phase 4 | Pending |
+| QUOTE-03 | Phase 4 | Pending |
+| QUOTE-04 | Phase 4 | Pending |
+| QUOTE-05 | Phase 4 | Pending |
+| QUOTE-06 | Phase 5 | Pending |
+| EDIT-01 | Phase 5 | Pending |
