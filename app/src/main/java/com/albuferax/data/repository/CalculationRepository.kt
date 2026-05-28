@@ -31,6 +31,8 @@ class CalculationRepository @Inject constructor(
 
     override suspend fun getById(id: Long): SavedCalculationEntity? = dao.getById(id)
 
+    override suspend fun update(entity: SavedCalculationEntity) = dao.update(entity)
+
     // --- User Preferences (last-used depot size + risk %) ---
 
     val userPrefsFlow: Flow<UserPrefs> = prefsManager.prefsFlow
