@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Live-Kurse & Wertpapiersuche
-status: planning
+status: in_progress
 last_updated: "2026-05-28T00:00:00.000Z"
 progress:
   total_phases: 2
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  completed_phases: 1
+  total_plans: 3
+  completed_plans: 3
 ---
 
 # STATE: AlbuferaX
@@ -22,26 +22,26 @@ progress:
 
 **Core value:** Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
-**Current focus:** Phase 4 — Stock Search & Live Price (not yet planned)
+**Current focus:** Phase 5 — History Integration + Inline Edit
 
 ---
 
 ## Current Position
 
-Phase: 4 — Pending planning
-Plan: None yet
+Phase: 4 — COMPLETE (human verified 2026-05-28)
+Plan: All 3 plans complete (04-01, 04-02, 04-03)
 
 ## Next Steps
 
-Run `/gsd-plan-phase 4` to plan Phase 4: Stock Search & Live Price
+Run `/gsd-plan-phase 5` to plan Phase 5: History Integration + Inline Edit
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Phases complete | 0 / 2 |
+| Phases complete | 1 / 2 |
 | Requirements mapped | 7 / 7 |
-| Plans complete | 0 / TBD |
+| Plans complete | 3 / TBD |
 
 ---
 
@@ -86,13 +86,13 @@ None.
 
 ## Session Continuity
 
-Next action: `/gsd-plan-phase 4`
+Next action: `/gsd-plan-phase 5`
 
-**Resume instructions:** Milestone v2 freshly started. Phase 4 (Stock Search & Live Price) needs planning. Uses Yahoo Finance unofficial API — no registration. Key endpoints: search `https://query1.finance.yahoo.com/v1/finance/search?q={q}`, quote `https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&range=1d`. Must set `User-Agent: Mozilla/5.0`. Stale threshold = 15 minutes. Phase 5 handles symbol persistence in saved calculations, price-refresh from detail view, and inline editing of calculation fields.
+**Resume instructions:** Phase 4 complete (human verified). Phase 5 covers: symbol display in History detail view, price-refresh from detail, and inline editing of saved calculation fields. Room DB is at version 2 (`symbol`, `priceTimestamp` columns added). All quote infrastructure (IQuoteRepository, QuoteRepository, NetworkModule) is wired.
 
 ## Milestone History
 
 | Milestone | Status | Phases | Completed |
 |-----------|--------|--------|-----------|
 | v1 | Complete | 3 (Foundation, Calculator, Save+Share) | 2026-05-27 |
-| v2 | In Progress | 4 (Stock Search), 5 (History+Edit) | — |
+| v2 | In Progress | 4 (Stock Search ✅), 5 (History+Edit) | — |
