@@ -107,7 +107,10 @@ Plans:
   3. User can edit the name of a saved calculation inline and save it
   4. User can edit stop, depot size, and risk % in the detail view; results recalculate live and are saved on confirm
   5. The price status indicator (Manuell / Synchronisiert / Veraltet) is also visible in the detail view
-**Plans**: TBD during planning
+**Plans**: 2 plans
+Plans:
+- [ ] 05-01-PLAN.md — DetailViewModel extension: DAO update(), repository update(), edit state + live recalc + saveEdits() + refreshPrice() (TDD)
+- [ ] 05-02-PLAN.md — DetailScreen rewrite: editable fields, symbol row, price badge, refresh + save buttons + human-verify
 
 **UI hint**: yes
 
