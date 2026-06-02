@@ -54,22 +54,25 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SIMP-01 | TBD | Pending |
-| SIMP-02 | TBD | Pending |
-| SIMP-03 | TBD | Pending |
-| SIMP-04 | TBD | Pending |
-| SIMP-05 | TBD | Pending |
-| SIMP-06 | TBD | Pending |
-| KEEP-01 | TBD | Pending |
-| KEEP-02 | TBD | Pending |
-| KEEP-03 | TBD | Pending |
-| KEEP-04 | TBD | Pending |
+| SIMP-01 | Phase 7 | Pending |
+| SIMP-02 | Phase 7 | Pending |
+| SIMP-03 | Phase 7 | Pending |
+| SIMP-04 | Phase 7 | Pending |
+| SIMP-05 | Phase 8 | Pending |
+| SIMP-06 | Phase 8 | Pending |
+| KEEP-01 | Phase 7 | Pending |
+| KEEP-02 | Phase 7 | Pending |
+| KEEP-03 | Phase 7 | Pending |
+| KEEP-04 | Phase 8 | Pending |
 
 **Coverage:**
 - v4 requirements: 10 total
-- Mapped to phases: 0 ⚠️ (filled by roadmap)
-- Unmapped: 10
+- Mapped to phases: 10 ✓
+- Unmapped: 0
+
+Notes:
+- KEEP-01..03 are anchored to Phase 7 (UI/feature removal is what most threatens the calculator core, search, price status and depot dropdown). KEEP-04 is anchored to Phase 8 (DataStore prefills must survive the Room teardown). All four KEEP criteria are full-app regression gates and should be re-verified at the end of Phase 8 as well.
 
 ---
 *Requirements defined: 2026-06-02*
-*Last updated: 2026-06-02 after milestone v4 definition*
+*Last updated: 2026-06-02 — roadmap created (v4 mapped to Phases 7–8)*

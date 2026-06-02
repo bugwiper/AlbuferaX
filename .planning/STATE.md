@@ -6,7 +6,7 @@ status: planning
 last_updated: "2026-06-02T15:16:07.880Z"
 last_activity: 2026-06-02
 progress:
-  total_phases: 0
+  total_phases: 2
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -16,7 +16,7 @@ progress:
 # STATE: AlbuferaX
 
 **Last updated:** 2026-06-02
-**Milestone:** v3 — Depot-Risikoprofile
+**Milestone:** v4 — Vereinfachung (Rückbau)
 
 ---
 
@@ -24,37 +24,40 @@ progress:
 
 **Core value:** Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
-**Current focus:** Planning next milestone (v3 Depot-Risikoprofile shipped 2026-06-02)
+**Current focus:** v4 teardown — die App auf den reinen Positionsgrößen-Rechner reduzieren (Speichern, Verlauf, Detail, Teilen + Room komplett entfernen). Roadmap erstellt: 2 Phasen (7, 8).
 
 ---
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: Not started (roadmap created)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-06-02 — Milestone v4 started
+Status: Roadmap complete — ready to plan Phase 7
+Last activity: 2026-06-02 — v4 roadmap created (Phases 7–8, 10/10 requirements mapped)
 
 ## Next Steps
 
-Run `/gsd-new-milestone` to start the next milestone (questioning → research → requirements → roadmap).
+Run `/gsd-plan-phase 7` to plan the first teardown phase (Feature-Rückbau: UI & Navigation).
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Phases complete (v3) | 1 / 1 |
-| Requirements mapped (v3) | 5 / 5 |
-| Plans complete (v3) | 4 / 4 |
+| Phases planned (v4) | 2 |
+| Phases complete (v4) | 0 / 2 |
+| Requirements mapped (v4) | 10 / 10 |
+| Plans complete (v4) | 0 / TBD |
 
 ## Deferred Items
 
-Items acknowledged and deferred at milestone close on 2026-06-02:
+Items acknowledged and deferred at v3 milestone close on 2026-06-02:
 
 | Category | Item | Status |
 |----------|------|--------|
 | verification | Phase 05 (05-VERIFICATION.md) | gaps_found — carried over from shipped v2 milestone; out of v3 scope |
 | hardening | WR-05 v2→v3 MigrationTestHelper test | not added (optional; androidTest, requires emulator) |
+
+> Note: the WR-05 MigrationTestHelper hardening item becomes moot once Phase 8 removes Room entirely.
 
 ---
 
@@ -66,26 +69,24 @@ Items acknowledged and deferred at milestone close on 2026-06-02:
 |----------|-----------|
 | Android-only, Kotlin + Jetpack Compose | User has Android Studio, wants direct sideload testing |
 | minSdk 31 (Android 12+) | Modern APIs, user has current device |
-| Local-only persistence (Room + DataStore) | No sync needed; avoids all backend complexity |
-| Coarse granularity → 1 phase (v3) | Single cohesive UI/state feature: one DataStore key + one Room migration, no clean seam to split |
-| Depot profiles as fixed presets (2,0 / 1,0 / 0,5 %) + "Freie Eingabe" | Faster, error-free risk entry; presets lock the field, Freie Eingabe frees it |
-| Depot dropdown only in Calculator; Detail shows it read-only | Dropdown is an input aid for new calculations; saved calculations display the depot profile for information only |
-| Depot-Art persisted (DataStore "last used" + Room column per calculation) | Consistent with existing persistence of Depotgröße/Depotrisiko; requires migration v2→v3 |
-| Yahoo Finance unofficial API (no key) | leeway.tech requires paid subscription; Yahoo covers search + quotes globally with no registration |
-| Stale threshold: 15 minutes | Standard for intraday trading; balances freshness vs. API call frequency |
+| v4 is a pure teardown (no new features) | Reduce the app to its fast core use-case: one-shot position-size calculation |
+| Coarse granularity → 2 phases for v4 | Clean top-down seam: remove UI/feature consumers first (Phase 7), then the now-orphaned Room layer (Phase 8) — splitting avoids one giant teardown plan while staying within "few phases" |
+| Remove UI consumers before deleting Room | After Phase 7 removes every caller of the persistence/share layer, the Room stack is dead code that Phase 8 can delete with a confirming build — lower risk of dangling references |
+| Calculator + DataStore prefills stay | Calculator core, stock search, price status, depot dropdown and last-used Depotgröße/Risiko/Depot-Art prefills are explicitly preserved (KEEP-01..04) |
+| Local-only persistence (DataStore only after v4) | Room removed entirely; DataStore remains for the 3 scalar prefill values |
 
 ### Critical Pitfalls to Remember
 
-- **KSP version must match Kotlin version exactly** (`2.3.21-1.0.31` ↔ `2.3.21`)
-- **Room always on background thread** — use `suspend` DAOs or `Flow<List<>>`, never `runBlocking`
-- **Decimal locale** — replace `text.toDouble()` with `text.replace(',', '.').toDoubleOrNull()` everywhere
-- **Division-by-zero** — `price > stop` must be validated; model result as `sealed class CalculationResult`
-- **Room migration v2→v3** — adding the depot-profile column requires a real `Migration(2, 3)` (follow the existing `MIGRATION_1_2` pattern in `AppDatabase`); never rely on `fallbackToDestructiveMigration()` for shipped data
-- **DataStore key for depot profile** — add a new key to `UserPreferencesManager`; persist a stable enum/string identifier, not a localized label, so it survives translation changes
-- **Lock/free logic on restore** — when the last-used profile is restored from DataStore, the Depotrisiko field's locked/free state and value must be reconstructed (DEPOT-04), not just the dropdown selection
-- **Detail screen stays read-only** — no dropdown in Detail; render the saved depot profile as an informational label only (DEPOT-05)
-- **Share intent crash** — always wrap in `Intent.createChooser()` + catch `ActivityNotFoundException`
-- **Network on main thread** — all API calls must be in `viewModelScope` with `Dispatchers.IO`
+- **Teardown means observable absence** — verify the Speichern/Verlauf/Teilen/Kopieren buttons are GONE from the UI and that no `ACTION_SEND` intent or clipboard code remains, not just that they are hidden
+- **Remove navigation routes too** — deleting History/Detail composables without cleaning the Navigation Compose graph leaves broken routes; the graph should know only the Calculator after Phase 7
+- **DataStore must NOT be removed** — only Room goes; `UserPreferencesManager` (Depotgröße/Depotrisiko/Depot-Art prefills) stays fully functional (KEEP-04)
+- **Room removal is total** — `SavedCalculationEntity`, `SavedCalculationDao`, `AppDatabase`, every `Migration`, `CalculationRepository`/`ICalculationRepository`, the DI wiring, the `app/schemas/` JSONs (1/2/3.json), and the Room + `room-compiler` (KSP) entries in `libs.versions.toml` + module `build.gradle`
+- **KSP may still be needed for Hilt** — remove the Room-compiler KSP dependency, but do NOT remove the KSP plugin itself if Hilt still uses it; verify before deleting
+- **DepotProfile enum stays** — it drives the live calculator dropdown (KEEP-03); only its per-calculation Room persistence is removed, not the enum or the dropdown
+- **Build verification** — `assembleDebug` must compile cleanly with no Room dependency and no dangling references to removed symbols (SIMP-06)
+- **Gradle sandbox** — Gradle cannot run in this environment; build verification happens via kotlinc + Android Studio on the user's machine (see MEMORY: gradle-sandbox-loopback)
+- **Decimal locale** — keep using `text.replace(',', '.').toDoubleOrNull()` in the calculator after teardown
+- **Network on main thread** — remaining quote API calls stay in `viewModelScope` with `Dispatchers.IO`
 
 ### Todos
 
@@ -99,9 +100,9 @@ None.
 
 ## Session Continuity
 
-Next action: `/gsd-plan-phase 6`
+Next action: `/gsd-plan-phase 7`
 
-**Resume instructions:** v2 complete and shipped. v3 roadmap created as a single phase (Phase 6: Depot Risk Profiles). The phase covers the "Depot" dropdown in the calculator (between Stop and Depotgröße), preset profiles that set + lock the Depotrisiko field, "Freie Eingabe" that frees it, DataStore persistence of the last-used profile, and per-calculation persistence via Room migration v2→v3 plus a read-only label in the Detail screen. Existing base: `CalculatorViewModel` / `CalculatorScreen` with live recalc and DataStore-backed Depotgröße/Depotrisiko (`UserPreferencesManager`); Room DB at version 2 (`SavedCalculationEntity` has `symbol` + `priceTimestamp`); `DetailScreen` / `DetailViewModel` support inline editing; decimal-comma parsing solved project-wide.
+**Resume instructions:** v3 shipped 2026-06-02. v4 ("Vereinfachung / Rückbau") roadmap created as TWO phases. **Phase 7 — Feature-Rückbau (UI & Navigation):** remove the Speichern button + save logic (SIMP-01), the Verlauf button + History screen (`HistoryBottomSheet`/`HistoryViewModel`, SIMP-02), the entire Detail screen incl. inline edit + detail price refresh + delete (`DetailScreen`/`DetailViewModel`, SIMP-03), and the Share (`ACTION_SEND`) + clipboard functions (SIMP-04); collapse navigation to the Calculator only; keep the calculator core, stock search, price status, depot dropdown working (KEEP-01..03). **Phase 8 — Daten- & Room-Rückbau:** drop per-calculation persistence (symbol + depot profile, SIMP-05) and remove the entire Room stack — `SavedCalculationEntity`, `SavedCalculationDao`, `AppDatabase`, all migrations, `CalculationRepository`/`ICalculationRepository`, DI wiring, `app/schemas/*.json`, and the Room + room-compiler (KSP) Gradle deps (SIMP-06) — while DataStore prefills keep working (KEEP-04). Relevant existing files: `app/src/main/java/com/albuferax/ui/history/`, `ui/detail/`, `ui/calculator/`, `data/local/db/` (SavedCalculationDao, SavedCalculationEntity, AppDatabase), `data/repository/CalculationRepository`, `di/AppModule.kt`, `app/schemas/com.albuferax.data.local.db.AppDatabase/{1,2,3}.json`. DataStore (`UserPreferencesManager`) and `DepotProfile` enum stay.
 
 ## Milestone History
 
@@ -109,8 +110,9 @@ Next action: `/gsd-plan-phase 6`
 |-----------|--------|--------|-----------|
 | v1 | Complete | 3 (Foundation, Calculator, Save+Share) | 2026-05-27 |
 | v2 | Complete | 2 (Stock Search, History+Edit) | 2026-05-28 |
-| v3 | In Progress | 1 (Depot Risk Profiles) | — |
+| v3 | Complete | 1 (Depot Risk Profiles) | 2026-06-02 |
+| v4 | In Progress | 2 (Feature-Rückbau, Daten- & Room-Rückbau) | — |
 
 ## Operator Next Steps
 
-- Start the next milestone with /gsd-new-milestone
+- Plan the first teardown phase with `/gsd-plan-phase 7`

@@ -1,9 +1,9 @@
 # ROADMAP: AlbuferaX
 
-**Current Milestone:** — (none active; v3 shipped 2026-06-02)
+**Current Milestone:** v4 — Vereinfachung (Rückbau) — In Progress
 **Previous Milestones:** v1 — Complete (2026-05-27) · v2 — Complete (2026-05-28) · v3 — Complete (2026-06-02)
 **Granularity:** Coarse
-**Requirements coverage (v3):** 5/5 ✓
+**Requirements coverage (v4):** 10/10 ✓
 **Updated:** 2026-06-02
 
 ---
@@ -26,6 +26,15 @@
 ## Milestone v3 — Depot-Risikoprofile — Complete (2026-06-02)
 
 - [x] **Phase 6: Depot Risk Profiles** - "Depot" dropdown in calculator (preset profiles lock the risk field, "Freie Eingabe" frees it), last-used profile remembered via DataStore, and chosen profile saved per calculation (Room v2→v3) shown read-only in the detail view (completed 2026-06-02)
+
+---
+
+## Milestone v4 — Vereinfachung (Rückbau) — In Progress
+
+**Milestone Goal:** Die App auf den reinen, blitzschnellen Positionsgrößen-Rechner reduzieren. Speichern, Verlauf, Detail-Ansicht und Teilen werden vollständig entfernt; die Room-Datenbank wird mitsamt Migrationen und Dependency ausgebaut. Der Calculator-Kern (inkl. Wertpapiersuche, Preis-Status, Depot-Dropdown und DataStore-Prefills) bleibt unverändert funktionsfähig.
+
+- [ ] **Phase 7: Feature-Rückbau (UI & Navigation)** - Speichern-Button, History-Screen, Detail-Screen und Teilen/Kopieren werden aus dem UI und der Navigation entfernt; der Calculator bleibt als alleiniger Screen voll funktionsfähig
+- [ ] **Phase 8: Daten- & Room-Rückbau** - Per-Berechnung-Persistenz (Symbol, Depot-Art) und die komplette Room-Schicht (Entity, DAO, AppDatabase, Migrationen, Schema-JSONs, Room/KSP-Dependency) werden entfernt; die App baut, startet und rechnet ohne Room
 
 ---
 
@@ -155,7 +164,8 @@ Plans:
   4. After closing and reopening the app, the last-selected depot profile is pre-selected and the risk field's locked/free state matches it
   5. Saving a calculation persists the chosen depot profile (Room migration v2→v3); opening that saved calculation's detail view shows the depot profile as a read-only label with no dropdown
 
-**Plans**: 4 plansPlans:
+**Plans**: 4 plans
+Plans:
 **Wave 1**
 
 - [x] 06-01-PLAN.md — DepotProfile domain enum (TDD): stable id <-> label <-> percent, isLocked, fromId, DEFAULT
@@ -173,7 +183,44 @@ Plans:
 
 ---
 
+### Phase 7: Feature-Rückbau (UI & Navigation)
+
+**Goal**: Speichern, Verlauf, Detail-Ansicht und Teilen/Kopieren sind vollständig aus der App entfernt. Nach diesem Phase ist der Calculator der einzige Screen — kein Code mehr ruft die Persistenz-/Share-Schicht auf — während der Rechner-Kern (Eingabe, Live-Berechnung, Wertpapiersuche, Preis-Status, Depot-Dropdown, DataStore-Prefills) unverändert funktioniert.
+**Depends on**: Phase 6
+**Requirements**: SIMP-01, SIMP-02, SIMP-03, SIMP-04, KEEP-01, KEEP-02, KEEP-03
+**Success Criteria** (what must be TRUE):
+
+  1. Im Calculator gibt es keinen "Speichern"-Button und keinen "Verlauf"-Button mehr; eine Berechnung lässt sich nicht mehr benennen oder abspeichern (SIMP-01, SIMP-02)
+  2. Es existiert keine Navigation zu einem History- oder Detail-Screen; die zugehörigen Composables/ViewModels (`HistoryBottomSheet`/`HistoryViewModel`, `DetailScreen`/`DetailViewModel`) sind aus dem Code entfernt und der Navigationsgraph kennt nur noch den Calculator (SIMP-02, SIMP-03)
+  3. Es gibt keinen "Teilen"- und keinen "In Zwischenablage kopieren"-Button mehr; kein `ACTION_SEND`-Intent und kein Clipboard-Code verbleibt im Projekt (SIMP-04)
+  4. Der Calculator rechnet weiterhin korrekt und live: Eingabe von Kurs/Stop/Depotgröße/Depotrisiko liefert Anteile, Risikobetrag und Positionswert, mit unveränderter Eingabe-Validierung (KEEP-01)
+  5. Wertpapiersuche + Kursübernahme, Preis-Status-Indikator und der Kurs-Refresh-Button im Calculator sowie das Depot-Dropdown (Presets + "Freie Eingabe" mit Sperr-/Frei-Logik) funktionieren unverändert (KEEP-02, KEEP-03)
+
+**Plans**: TBD
+
+**UI hint**: yes
+
+### Phase 8: Daten- & Room-Rückbau
+
+**Goal**: Die App persistiert keine einzelne Berechnung mehr (weder Symbol noch Depot-Art je Berechnung) und enthält keinerlei Room-Code: Entity, DAO, AppDatabase, alle Migrationen, die Schema-JSONs und die Room-/KSP-Room-Gradle-Dependency sind entfernt. Die App baut, startet und rechnet ohne Room — die verbleibende DataStore-Prefill-Persistenz funktioniert weiter.
+**Depends on**: Phase 7
+**Requirements**: SIMP-05, SIMP-06, KEEP-04
+**Success Criteria** (what must be TRUE):
+
+  1. Es wird keine Berechnung mehr in einer Datenbank gespeichert; die Symbol-Persistenz pro Berechnung (ehem. QUOTE-05) und die Depot-Art-Persistenz pro Berechnung (ehem. DEPOT-05) existieren nicht mehr (SIMP-05)
+  2. Die Room-Schicht ist vollständig entfernt: `SavedCalculationEntity`, `SavedCalculationDao`, `AppDatabase`, alle `Migration`-Definitionen, das `CalculationRepository`/`ICalculationRepository`-Paar und die zugehörige DI-Verdrahtung sind aus dem Code verschwunden (SIMP-06)
+  3. Das `app/schemas/`-Verzeichnis (1.json/2.json/3.json) sowie die Room- und `room-compiler`(KSP)-Einträge aus `libs.versions.toml` und der Modul-`build.gradle` sind entfernt (SIMP-06)
+  4. `assembleDebug` baut sauber ohne Room-Dependency, die App startet und rechnet korrekt — keine offenen Referenzen auf entfernte Room-Symbole (SIMP-06)
+  5. DataStore-Prefills (zuletzt genutzte Depotgröße, Depotrisiko und Depot-Art) werden weiterhin beim Start vorausgefüllt (KEEP-04)
+
+**Plans**: TBD
+
+---
+
 ## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 7 → 8
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
@@ -182,4 +229,6 @@ Plans:
 | 3. Save, History & Share | 3/3 | Complete | 2026-05-27 |
 | 4. Stock Search & Live Price | 3/3 | Complete | 2026-05-28 |
 | 5. Quote in History & Inline Edit | 2/2 | Complete | 2026-05-28 |
-| 6. Depot Risk Profiles | 4/4 | Complete    | 2026-06-02 |
+| 6. Depot Risk Profiles | 4/4 | Complete | 2026-06-02 |
+| 7. Feature-Rückbau (UI & Navigation) | 0/TBD | Not started | - |
+| 8. Daten- & Room-Rückbau | 0/TBD | Not started | - |
