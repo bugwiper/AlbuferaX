@@ -132,7 +132,12 @@ Plans:
   3. Selecting "Freie Eingabe" sets "Depotrisiko" to 0,0 and unlocks the field for manual entry
   4. After closing and reopening the app, the last-selected depot profile is pre-selected and the risk field's locked/free state matches it
   5. Saving a calculation persists the chosen depot profile (Room migration v2→v3); opening that saved calculation's detail view shows the depot profile as a read-only label with no dropdown
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 06-01-PLAN.md — DepotProfile domain enum (TDD): stable id <-> label <-> percent, isLocked, fromId, DEFAULT
+- [ ] 06-02-PLAN.md — Persistence: Room v2->v3 migration + entity column + DI registration + repository save param + DataStore profile key
+- [ ] 06-03-PLAN.md — Calculator wiring (TDD): Depot dropdown, set+lock/unlock risk, first-launch + restore, save with profile id + human-verify
+- [ ] 06-04-PLAN.md — Detail read-only profile header (TDD): depotProfileLabel, NULL -> Freie Eingabe + human-verify
 **UI hint**: yes
 
 ---
@@ -146,4 +151,4 @@ Plans:
 | 3. Save, History & Share | 3/3 | Complete | 2026-05-27 |
 | 4. Stock Search & Live Price | 3/3 | Complete | 2026-05-28 |
 | 5. Quote in History & Inline Edit | 2/2 | Complete | 2026-05-28 |
-| 6. Depot Risk Profiles | 0/TBD | Not started | - |
+| 6. Depot Risk Profiles | 0/4 | Planned | - |
