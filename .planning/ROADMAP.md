@@ -3,7 +3,7 @@
 **Current Milestone:** v3 — Depot-Risikoprofile
 **Previous Milestones:** v1 — Complete (2026-05-27) · v2 — Complete (2026-05-28)
 **Granularity:** Coarse
-**Requirements coverage (v2):** 7/7 ✓
+**Requirements coverage (v3):** 5/5 ✓
 **Updated:** 2026-06-02
 
 ---
@@ -20,6 +20,12 @@
 
 - [x] **Phase 4: Stock Search & Live Price** - Yahoo Finance API integration: symbol search, current price fetch, price status indicator, refresh button
 - [x] **Phase 5: Quote in History & Edit** - Symbol persistence in saved calculations, price update from detail view, inline editing of saved calculation fields
+
+---
+
+## Milestone v3 — Depot-Risikoprofile
+
+- [ ] **Phase 6: Depot Risk Profiles** - "Depot" dropdown in calculator (preset profiles lock the risk field, "Freie Eingabe" frees it), last-used profile remembered via DataStore, and chosen profile saved per calculation (Room v2→v3) shown read-only in the detail view
 
 ---
 
@@ -116,6 +122,21 @@ Plans:
 
 ---
 
+### Phase 6: Depot Risk Profiles
+**Goal**: Users can pick a depot risk profile from a "Depot" dropdown in the calculator — presets auto-fill and lock the risk %, "Freie Eingabe" frees it for manual entry — with the last-used profile remembered across launches and the chosen profile saved alongside each calculation and shown read-only in its detail view
+**Depends on**: Phase 5
+**Requirements**: DEPOT-01, DEPOT-02, DEPOT-03, DEPOT-04, DEPOT-05
+**Success Criteria** (what must be TRUE):
+  1. A "Depot" dropdown appears in the calculator between the "Stop" field and the "Depotgröße" field, offering Konservativ (2,0 %), Spekulativ (1,0 %), Hohes-Risiko (0,5 %), and Freie Eingabe
+  2. Selecting a preset sets the "Depotrisiko" field to its value (2,0 / 1,0 / 0,5) and locks it against manual editing; shares recalculate live from the new risk %
+  3. Selecting "Freie Eingabe" sets "Depotrisiko" to 0,0 and unlocks the field for manual entry
+  4. After closing and reopening the app, the last-selected depot profile is pre-selected and the risk field's locked/free state matches it
+  5. Saving a calculation persists the chosen depot profile (Room migration v2→v3); opening that saved calculation's detail view shows the depot profile as a read-only label with no dropdown
+**Plans**: TBD
+**UI hint**: yes
+
+---
+
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
@@ -125,3 +146,4 @@ Plans:
 | 3. Save, History & Share | 3/3 | Complete | 2026-05-27 |
 | 4. Stock Search & Live Price | 3/3 | Complete | 2026-05-28 |
 | 5. Quote in History & Inline Edit | 2/2 | Complete | 2026-05-28 |
+| 6. Depot Risk Profiles | 0/TBD | Not started | - |

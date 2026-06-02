@@ -3,10 +3,10 @@ gsd_state_version: 1.0
 milestone: v3
 milestone_name: Depot-Risikoprofile
 status: planning
-last_updated: "2026-06-02T10:36:05.449Z"
+last_updated: "2026-06-02T11:00:00.000Z"
 last_activity: 2026-06-02
 progress:
-  total_phases: 0
+  total_phases: 1
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -15,8 +15,8 @@ progress:
 
 # STATE: AlbuferaX
 
-**Last updated:** 2026-05-28
-**Milestone:** v2 — Live-Kurse & Wertpapiersuche
+**Last updated:** 2026-06-02
+**Milestone:** v3 — Depot-Risikoprofile
 
 ---
 
@@ -24,28 +24,29 @@ progress:
 
 **Core value:** Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
-**Current focus:** Phase 05 — quote-history-edit
+**Current focus:** Phase 6 — Depot Risk Profiles
 
 ---
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 6 — Depot Risk Profiles (not started)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-06-02 — Milestone v3 started
+Status: Roadmap created — ready to plan Phase 6
+Last activity: 2026-06-02 — v3 roadmap created (single phase)
+Progress: [▱▱▱▱▱▱▱▱▱▱] 0% (0/1 phases)
 
 ## Next Steps
 
-Run `/gsd-plan-phase 5` to plan Phase 5: History Integration + Inline Edit
+Run `/gsd-plan-phase 6` to plan Phase 6: Depot Risk Profiles
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Phases complete | 1 / 2 |
-| Requirements mapped | 7 / 7 |
-| Plans complete | 3 / TBD |
+| Phases complete (v3) | 0 / 1 |
+| Requirements mapped (v3) | 5 / 5 |
+| Plans complete | 0 / TBD |
 
 ---
 
@@ -58,12 +59,12 @@ Run `/gsd-plan-phase 5` to plan Phase 5: History Integration + Inline Edit
 | Android-only, Kotlin + Jetpack Compose | User has Android Studio, wants direct sideload testing |
 | minSdk 31 (Android 12+) | Modern APIs, user has current device |
 | Local-only persistence (Room + DataStore) | No sync needed; avoids all backend complexity |
-| Coarse granularity → 2 phases (v2) | Clear split: API layer (Phase 4) vs. History integration + Edit (Phase 5) |
+| Coarse granularity → 1 phase (v3) | Single cohesive UI/state feature: one DataStore key + one Room migration, no clean seam to split |
+| Depot profiles as fixed presets (2,0 / 1,0 / 0,5 %) + "Freie Eingabe" | Faster, error-free risk entry; presets lock the field, Freie Eingabe frees it |
+| Depot dropdown only in Calculator; Detail shows it read-only | Dropdown is an input aid for new calculations; saved calculations display the depot profile for information only |
+| Depot-Art persisted (DataStore "last used" + Room column per calculation) | Consistent with existing persistence of Depotgröße/Depotrisiko; requires migration v2→v3 |
 | Yahoo Finance unofficial API (no key) | leeway.tech requires paid subscription; Yahoo covers search + quotes globally with no registration |
 | Stale threshold: 15 minutes | Standard for intraday trading; balances freshness vs. API call frequency |
-| Stooq as fallback for price quotes | Yahoo /v8/chart endpoint most reliable; Stooq CSV as backup if Yahoo returns non-2xx |
-| Symbol stored with saved calculation | Enables future price refresh without re-searching |
-| Price field always editable | User may want to "play" with values; manual edit switches status to Manuell |
 
 ### Critical Pitfalls to Remember
 
@@ -71,12 +72,12 @@ Run `/gsd-plan-phase 5` to plan Phase 5: History Integration + Inline Edit
 - **Room always on background thread** — use `suspend` DAOs or `Flow<List<>>`, never `runBlocking`
 - **Decimal locale** — replace `text.toDouble()` with `text.replace(',', '.').toDoubleOrNull()` everywhere
 - **Division-by-zero** — `price > stop` must be validated; model result as `sealed class CalculationResult`
+- **Room migration v2→v3** — adding the depot-profile column requires a real `Migration(2, 3)` (follow the existing `MIGRATION_1_2` pattern in `AppDatabase`); never rely on `fallbackToDestructiveMigration()` for shipped data
+- **DataStore key for depot profile** — add a new key to `UserPreferencesManager`; persist a stable enum/string identifier, not a localized label, so it survives translation changes
+- **Lock/free logic on restore** — when the last-used profile is restored from DataStore, the Depotrisiko field's locked/free state and value must be reconstructed (DEPOT-04), not just the dropdown selection
+- **Detail screen stays read-only** — no dropdown in Detail; render the saved depot profile as an informational label only (DEPOT-05)
 - **Share intent crash** — always wrap in `Intent.createChooser()` + catch `ActivityNotFoundException`
-- **Yahoo Finance User-Agent** — must send `User-Agent: Mozilla/5.0` header or some endpoints return 403
-- **Yahoo v7/quote endpoint requires auth** — use `/v8/finance/chart/{symbol}` instead
-- **Yahoo ToS** — unofficial API; no SLA; app is private/sideloaded so practical risk is low, but not for commercial redistribution
-- **Network on main thread** — all API calls must be in `viewModelScope` with `Dispatchers.IO`; enforce `StrictMode` in debug builds
-- **`fallbackToDestructiveMigration()` dev-only** — must add a Room Migration when adding `symbol` and `priceTimestamp` columns to the `Calculation` entity
+- **Network on main thread** — all API calls must be in `viewModelScope` with `Dispatchers.IO`
 
 ### Todos
 
@@ -90,13 +91,14 @@ None.
 
 ## Session Continuity
 
-Next action: `/gsd-plan-phase 5`
+Next action: `/gsd-plan-phase 6`
 
-**Resume instructions:** Phase 4 complete (human verified). Phase 5 covers: symbol display in History detail view, price-refresh from detail, and inline editing of saved calculation fields. Room DB is at version 2 (`symbol`, `priceTimestamp` columns added). All quote infrastructure (IQuoteRepository, QuoteRepository, NetworkModule) is wired.
+**Resume instructions:** v2 complete and shipped. v3 roadmap created as a single phase (Phase 6: Depot Risk Profiles). The phase covers the "Depot" dropdown in the calculator (between Stop and Depotgröße), preset profiles that set + lock the Depotrisiko field, "Freie Eingabe" that frees it, DataStore persistence of the last-used profile, and per-calculation persistence via Room migration v2→v3 plus a read-only label in the Detail screen. Existing base: `CalculatorViewModel` / `CalculatorScreen` with live recalc and DataStore-backed Depotgröße/Depotrisiko (`UserPreferencesManager`); Room DB at version 2 (`SavedCalculationEntity` has `symbol` + `priceTimestamp`); `DetailScreen` / `DetailViewModel` support inline editing; decimal-comma parsing solved project-wide.
 
 ## Milestone History
 
 | Milestone | Status | Phases | Completed |
 |-----------|--------|--------|-----------|
 | v1 | Complete | 3 (Foundation, Calculator, Save+Share) | 2026-05-27 |
-| v2 | In Progress | 4 (Stock Search ✅), 5 (History+Edit) | — |
+| v2 | Complete | 2 (Stock Search, History+Edit) | 2026-05-28 |
+| v3 | In Progress | 1 (Depot Risk Profiles) | — |
