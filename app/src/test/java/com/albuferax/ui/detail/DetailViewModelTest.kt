@@ -252,7 +252,8 @@ class DetailViewModelTest {
 
         assertEquals("AAPL", fakeQuoteRepository.lastFetchedSymbol)
         val state = vm.uiState.first()
-        assertEquals("55.0", state.kurs)
+        // refreshPrice formats via stripTrailingZeros() (German comma): 55.0 -> "55".
+        assertEquals("55", state.kurs)
         assertTrue("priceStatus should be Synchronisiert", state.priceStatus is PriceStatus.Synchronisiert)
     }
 
