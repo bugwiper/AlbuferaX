@@ -1,7 +1,7 @@
 # ROADMAP: AlbuferaX
 
-**Current Milestone:** v3 — Depot-Risikoprofile
-**Previous Milestones:** v1 — Complete (2026-05-27) · v2 — Complete (2026-05-28)
+**Current Milestone:** — (none active; v3 shipped 2026-06-02)
+**Previous Milestones:** v1 — Complete (2026-05-27) · v2 — Complete (2026-05-28) · v3 — Complete (2026-06-02)
 **Granularity:** Coarse
 **Requirements coverage (v3):** 5/5 ✓
 **Updated:** 2026-06-02
@@ -23,7 +23,7 @@
 
 ---
 
-## Milestone v3 — Depot-Risikoprofile
+## Milestone v3 — Depot-Risikoprofile — Complete (2026-06-02)
 
 - [x] **Phase 6: Depot Risk Profiles** - "Depot" dropdown in calculator (preset profiles lock the risk field, "Freie Eingabe" frees it), last-used profile remembered via DataStore, and chosen profile saved per calculation (Room v2→v3) shown read-only in the detail view (completed 2026-06-02)
 

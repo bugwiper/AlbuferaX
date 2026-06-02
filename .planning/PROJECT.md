@@ -29,7 +29,7 @@ Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und b
 - [x] Kurs aktualisieren: In der Detailansicht kann der Kurs einer gespeicherten Berechnung neu abgerufen werden (QUOTE-06)
 - [x] Inline-Bearbeitung: Name, Stop, Depotgröße und Risiko einer gespeicherten Berechnung sind nachträglich editierbar (EDIT-01)
 
-### Validated (Milestone v3 — Depot-Risikoprofile, code-complete Phase 6; pending Android Studio verification)
+### Validated (Milestone v3 — Depot-Risikoprofile, shipped 2026-05/06)
 
 - [x] Dropdown "Depot" im Calculator (zwischen Stop und Depotgröße) zur Auswahl eines Risikoprofils (DEPOT-01)
 - [x] Vordefinierte Profile setzen Depotrisiko und sperren das Feld: Konservativ 2,0 % / Spekulativ 1,0 % / Hohes-Risiko 0,5 % (DEPOT-02)
@@ -37,7 +37,7 @@ Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und b
 - [x] Zuletzt gewählte Depot-Art wird gemerkt (DataStore) und beim Öffnen vorausgefüllt (DEPOT-04)
 - [x] Depot-Art wird mit der Berechnung gespeichert (Room v2→v3) und im Detail-Screen read-only angezeigt (DEPOT-05)
 
-> Validated in Phase 6: Depot Risk Profiles. Code-complete and committed; runtime/visual verification + the v3 Room schema export (`3.json`, CR-01) pending the user's Android Studio build — see `06-HUMAN-UAT.md`.
+> Validated in Phase 6: Depot Risk Profiles. Shipped 2026-06-02 — unit suite 58/58 green, `assembleDebug` clean, Room v3 schema (`3.json`) committed and verified, all 6 HUMAN-UAT scenarios PASS.
 
 ### Out of Scope
 
@@ -73,9 +73,9 @@ Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und b
 | Lokal-only Persistenz | Kein Bedarf an Sync, einfachste Lösung | ✅ Confirmed |
 | Yahoo Finance unofficial API (kein Key) | leeway.tech kostenpflichtig; Yahoo bietet Suche + Kurs ohne Registrierung, globale Abdeckung | ✅ Confirmed (v2 shipped) |
 | Stale-Threshold: 15 Minuten | Typisch für intraday Trading; Nutzer will zeitnahe Daten | ✅ Confirmed (v2 shipped) |
-| Depot-Risikoprofile als feste Presets (2,0 / 1,0 / 0,5 %) + "Freie Eingabe" | Schnellere, fehlerfreie Risiko-Eingabe; Profile sperren das Feld, Freie Eingabe gibt es frei | ✅ Confirmed (v3 code-complete) |
-| Depot-Dropdown nur im Calculator, im Detail-Screen read-only Anzeige | Dropdown ist Eingabehilfe beim Neu-Berechnen; gespeicherte Berechnung zeigt die Depot-Art nur zur Information | ✅ Confirmed (v3 code-complete) |
-| Depot-Art persistiert (DataStore für "zuletzt genutzt" + Room-Spalte je Berechnung) | Konsistent mit bestehender Persistenz von Depotgröße/Depotrisiko; Migration v2→v3 | ✅ Confirmed (v3 code-complete) |
+| Depot-Risikoprofile als feste Presets (2,0 / 1,0 / 0,5 %) + "Freie Eingabe" | Schnellere, fehlerfreie Risiko-Eingabe; Profile sperren das Feld, Freie Eingabe gibt es frei | ✅ Confirmed (v3 shipped) |
+| Depot-Dropdown nur im Calculator, im Detail-Screen read-only Anzeige | Dropdown ist Eingabehilfe beim Neu-Berechnen; gespeicherte Berechnung zeigt die Depot-Art nur zur Information | ✅ Confirmed (v3 shipped) |
+| Depot-Art persistiert (DataStore für "zuletzt genutzt" + Room-Spalte je Berechnung) | Konsistent mit bestehender Persistenz von Depotgröße/Depotrisiko; Migration v2→v3 | ✅ Confirmed (v3 shipped) |
 
 ---
 
@@ -97,4 +97,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-02 — Milestone v3 Phase 6 (Depot-Risikoprofile) code-complete; pending Android Studio verification (3.json/CR-01 + visual checklist in 06-HUMAN-UAT.md)*
+*Last updated: 2026-06-02 — after v3 (Depot-Risikoprofile) milestone shipped*

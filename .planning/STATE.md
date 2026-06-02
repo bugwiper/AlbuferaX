@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v3
 milestone_name: — Depot-Risikoprofile
-status: executing
-last_updated: "2026-06-02T13:13:31.979Z"
-last_activity: 2026-06-02
+status: Awaiting next milestone
+last_updated: "2026-06-02T14:35:40.904Z"
+last_activity: 2026-06-02 — Milestone v3 completed and archived
 progress:
   total_phases: 6
   completed_phases: 6
@@ -24,29 +24,37 @@ progress:
 
 **Core value:** Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
-**Current focus:** Phase 06 — depot-risk-profiles
+**Current focus:** Planning next milestone (v3 Depot-Risikoprofile shipped 2026-06-02)
 
 ---
 
 ## Current Position
 
-Phase: 06
-Plan: Not started
-Status: Executing Phase 06
-Last activity: 2026-06-02
-Progress: [▱▱▱▱▱▱▱▱▱▱] 0% (0/1 phases)
+Phase: Milestone v3 complete
+Plan: —
+Status: Awaiting next milestone
+Last activity: 2026-06-02 — Milestone v3 completed and archived
 
 ## Next Steps
 
-Run `/gsd-plan-phase 6` to plan Phase 6: Depot Risk Profiles
+Run `/gsd-new-milestone` to start the next milestone (questioning → research → requirements → roadmap).
 
 ## Performance Metrics
 
 | Metric | Value |
 |--------|-------|
-| Phases complete (v3) | 0 / 1 |
+| Phases complete (v3) | 1 / 1 |
 | Requirements mapped (v3) | 5 / 5 |
-| Plans complete | 0 / TBD |
+| Plans complete (v3) | 4 / 4 |
+
+## Deferred Items
+
+Items acknowledged and deferred at milestone close on 2026-06-02:
+
+| Category | Item | Status |
+|----------|------|--------|
+| verification | Phase 05 (05-VERIFICATION.md) | gaps_found — carried over from shipped v2 milestone; out of v3 scope |
+| hardening | WR-05 v2→v3 MigrationTestHelper test | not added (optional; androidTest, requires emulator) |
 
 ---
 
@@ -102,3 +110,7 @@ Next action: `/gsd-plan-phase 6`
 | v1 | Complete | 3 (Foundation, Calculator, Save+Share) | 2026-05-27 |
 | v2 | Complete | 2 (Stock Search, History+Edit) | 2026-05-28 |
 | v3 | In Progress | 1 (Depot Risk Profiles) | — |
+
+## Operator Next Steps
+
+- Start the next milestone with /gsd-new-milestone
