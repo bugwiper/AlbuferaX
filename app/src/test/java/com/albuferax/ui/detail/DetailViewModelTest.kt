@@ -244,6 +244,7 @@ class DetailViewModelTest {
         fakeQuoteRepository.priceToReturn = 55.0
         fakeRepository.putEntity(testEntityWithSymbol)
         val vm = createViewModel(1L)
+        vm.ioDispatcher = testDispatcher // keep the off-main fetch on the test scheduler
         advanceUntilIdle()
 
         vm.refreshPrice()
@@ -261,6 +262,7 @@ class DetailViewModelTest {
         fakeQuoteRepository.priceToReturn = null
         fakeRepository.putEntity(testEntityWithSymbol)
         val vm = createViewModel(1L)
+        vm.ioDispatcher = testDispatcher // keep the off-main fetch on the test scheduler
         advanceUntilIdle()
 
         vm.refreshPrice()

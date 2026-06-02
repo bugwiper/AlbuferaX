@@ -9,6 +9,7 @@ import com.albuferax.data.repository.ICalculationRepository
 import com.albuferax.domain.model.DepotProfile
 import com.albuferax.domain.model.PriceStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -56,6 +57,9 @@ class DetailViewModel @Inject constructor(
 ) : ViewModel() {
 
     internal var nowMs: () -> Long = System::currentTimeMillis
+
+    /** Test seam: dispatcher for the off-main price fetch (mirrors [nowMs]). */
+    internal var ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 
     private val calculationId: Long = checkNotNull(savedStateHandle["calculationId"])
 
@@ -200,7 +204,7 @@ class DetailViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoadingPrice = true, error = null) }
             try {
-                val price = withContext(Dispatchers.IO) { quoteRepository.fetchPrice(symbol) }
+                val price = withContext(ioDispatcher) { quoteRepository.fetchPrice(symbol) }
                 if (price != null) {
                     val ts = nowMs()
                     _uiState.update { current ->
