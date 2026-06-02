@@ -1,8 +1,9 @@
 ---
 phase: 06-depot-risk-profiles
 verified: 2026-06-02T00:00:00Z
-status: human_needed
-score: 5/5 must-haves implemented in code (runtime behavior + migration safety require Android Studio confirmation)
+status: passed
+score: 5/5 must-haves verified (code + Android Studio confirmation: unit suite 58/58, assembleDebug OK, 3.json committed/verified, 5 visual scenarios PASS)
+human_verification_completed: 2026-06-02 — all 6 HUMAN-UAT items PASS; CR-01 resolved (3.json committed 70f0085)
 overrides_applied: 0
 gaps:
   - truth: "Saving a calculation persists the chosen depot profile (Room v2->v3); detail shows it read-only"
