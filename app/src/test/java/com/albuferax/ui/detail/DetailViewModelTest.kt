@@ -291,7 +291,8 @@ class FakeDetailRepository : ICalculationRepository {
         name: String,
         input: CalculationInput,
         result: CalculationResult.Success,
-        symbol: String?
+        symbol: String?,
+        depotProfile: String?
     ): Long = 0L
 
     override suspend fun update(entity: SavedCalculationEntity) {

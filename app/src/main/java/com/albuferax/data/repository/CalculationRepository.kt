@@ -24,8 +24,9 @@ class CalculationRepository @Inject constructor(
         name: String,
         input: CalculationInput,
         result: CalculationResult.Success,
-        symbol: String?
-    ): Long = dao.insert(result.toEntity(name, input, symbol))
+        symbol: String?,
+        depotProfile: String?
+    ): Long = dao.insert(result.toEntity(name, input, symbol, depotProfile = depotProfile))
 
     override suspend fun deleteById(id: Long) = dao.deleteById(id)
 

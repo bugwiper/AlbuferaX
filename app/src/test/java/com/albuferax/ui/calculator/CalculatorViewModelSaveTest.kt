@@ -171,7 +171,9 @@ class FakeCalcRepository : ICalculationRepository {
     override suspend fun saveCalculation(
         name: String,
         input: CalculationInput,
-        result: CalculationResult.Success
+        result: CalculationResult.Success,
+        symbol: String?,
+        depotProfile: String?
     ): Long {
         lastSaved = SavedCall(name, input, result)
         return 1L
