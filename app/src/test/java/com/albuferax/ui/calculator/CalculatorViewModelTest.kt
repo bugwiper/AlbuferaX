@@ -138,15 +138,22 @@ class CalculatorViewModelTest {
     }
 
     // Test 6 — DataStore pre-fill on init
+    // With profiles (Phase 6, DEPOT-04), the stored risk only flows through verbatim
+    // when the last-used profile is Freie Eingabe (unlocked). A locked preset would
+    // instead drive depotRisiko from the preset percent; that path is covered by the
+    // restore tests below.
     @Test
     fun `datastore prefs are pre-filled into uiState on init`() = runTest {
-        fakePrefsManager.setPrefs(UserPrefs(depotSize = 5000.0, riskPercent = 2.0))
+        fakePrefsManager.setPrefs(
+            UserPrefs(depotSize = 5000.0, riskPercent = 2.0, depotProfile = DepotProfile.FREIE_EINGABE)
+        )
         val vm = createViewModel()
         advanceUntilIdle()
 
         val state = vm.uiState.first()
         assertEquals("5000", state.depotGroesse)
         assertEquals("2", state.depotRisiko)
+        assertFalse("Freie Eingabe leaves the risk field editable", state.isRisikoLocked)
         assertEquals("", state.kurs)
         assertEquals("", state.stop)
     }

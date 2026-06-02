@@ -157,10 +157,12 @@ class DetailViewModelTest {
 
         val state = vm.uiState.first()
         assertEquals("AAPL Test", state.name)
-        assertEquals("52.0", state.kurs)
-        assertEquals("50.0", state.stop)
-        assertEquals("10000.0", state.depotSize)
-        assertEquals("1.0", state.riskPercent)
+        // init formats via stripTrailingZeros() (German comma), so whole numbers
+        // render without a ".0" suffix: 52.0 -> "52", 1.0 -> "1".
+        assertEquals("52", state.kurs)
+        assertEquals("50", state.stop)
+        assertEquals("10000", state.depotSize)
+        assertEquals("1", state.riskPercent)
     }
 
     // Test 6: onKursChanged triggers live recalculation
