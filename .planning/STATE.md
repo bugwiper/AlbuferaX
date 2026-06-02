@@ -30,10 +30,10 @@ progress:
 
 ## Current Position
 
-Phase: 6 — Depot Risk Profiles (not started)
+Phase: 6 — Depot Risk Profiles (context gathered)
 Plan: —
-Status: Roadmap created — ready to plan Phase 6
-Last activity: 2026-06-02 — v3 roadmap created (single phase)
+Status: Context captured (06-CONTEXT.md) — ready to plan Phase 6
+Last activity: 2026-06-02 — Phase 6 context discussion complete
 Progress: [▱▱▱▱▱▱▱▱▱▱] 0% (0/1 phases)
 
 ## Next Steps
