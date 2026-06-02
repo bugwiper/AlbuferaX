@@ -215,7 +215,7 @@ class CalculatorViewModelTest {
         assertEquals(100.0, (result as CalculationResult.Success).shares, 0.001)
     }
 
-    // Select HOHES_RISIKO: risk "0.5", locked
+    // Select HOHES_RISIKO: risk "0,5" (German comma, WR-02), locked
     @Test
     fun `selecting Hohes Risiko sets risk 0_5 and locks`() = runTest {
         fakePrefsManager.setPrefs(UserPrefs(depotSize = 10000.0, riskPercent = 1.0))
@@ -228,7 +228,7 @@ class CalculatorViewModelTest {
         val state = vm.uiState.first()
         assertEquals(DepotProfile.HOHES_RISIKO, state.depotProfile)
         assertTrue(state.isRisikoLocked)
-        assertEquals("0.5", state.depotRisiko)
+        assertEquals("0,5", state.depotRisiko)
     }
 
     // Freie Eingabe (DEPOT-03): risk "0", unlocked, subsequent edit accepted
@@ -273,7 +273,7 @@ class CalculatorViewModelTest {
         assertEquals(DepotProfile.KONSERVATIV, fakePrefsManager.savedPrefs!!.depotProfile)
     }
 
-    // Restore locked preset (DEPOT-04): stored HOHES_RISIKO → profile + lock + risk "0.5"
+    // Restore locked preset (DEPOT-04): stored HOHES_RISIKO → profile + lock + risk "0,5"
     @Test
     fun `restore locked preset reconstructs profile lock and risk`() = runTest {
         fakePrefsManager.setPrefs(
@@ -285,7 +285,7 @@ class CalculatorViewModelTest {
         val state = vm.uiState.first()
         assertEquals(DepotProfile.HOHES_RISIKO, state.depotProfile)
         assertTrue(state.isRisikoLocked)
-        assertEquals("0.5", state.depotRisiko)
+        assertEquals("0,5", state.depotRisiko)
     }
 
     // Restore Freie Eingabe keeps stored risk (DEPOT-04): unlocked, risk from stored riskPercent

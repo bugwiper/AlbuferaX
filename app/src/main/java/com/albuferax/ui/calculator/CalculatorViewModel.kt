@@ -23,7 +23,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-private fun Double.toPlainString() = toBigDecimal().stripTrailingZeros().toPlainString()
+// German-locale display: strip trailing zeros and use a comma decimal separator (WR-02),
+// matching the rest of the app and the comma-aware input parsing.
+private fun Double.toPlainString() =
+    toBigDecimal().stripTrailingZeros().toPlainString().replace('.', ',')
 
 @HiltViewModel
 class CalculatorViewModel @Inject constructor(
