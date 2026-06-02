@@ -34,16 +34,18 @@ result: [pending]
 
 ### 6. Run `./gradlew testDebugUnitTest` and `./gradlew assembleDebug` in Android Studio
 expected: All DepotProfileTest, CalculatorViewModel(Save)Test, DetailViewModelTest pass GREEN; assembleDebug succeeds and KSP regenerates `app/schemas/com.albuferax.data.local.db.AppDatabase/3.json`. CR-01 BLOCKER: commit the generated 3.json. Confirm its saved_calculations createSql ends with `..., \`priceTimestamp\` INTEGER, \`depotProfile\` TEXT)`.
-result: [pending]
+result: testDebugUnitTest PASSED — 58/58 green (2026-06-02, after fixes 31ed859/e33161b/7ec55bf). assembleDebug + commit of 3.json (CR-01) still pending.
 
 ## Summary
 
 total: 6
-passed: 0
+passed: 1
 issues: 0
-pending: 6
+pending: 5
 skipped: 0
 blocked: 0
+
+(Item 6 unit-test half PASSED — 58/58 green. Items 1–5 visual + assembleDebug/3.json still pending.)
 
 ## Gaps
 
