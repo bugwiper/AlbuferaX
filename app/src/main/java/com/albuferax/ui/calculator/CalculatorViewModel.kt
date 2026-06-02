@@ -7,6 +7,7 @@ import com.albuferax.data.remote.IQuoteRepository
 import com.albuferax.data.repository.ICalculationRepository
 import com.albuferax.domain.model.CalculationInput
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.domain.model.DepotProfile
 import com.albuferax.domain.model.PriceStatus
 import com.albuferax.domain.model.SearchResult
 import com.albuferax.domain.model.UserPrefs
@@ -41,10 +42,18 @@ class CalculatorViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             prefsManager.prefsFlow.first().let { prefs ->
+                val profile = prefs.depotProfile
                 _uiState.update {
                     it.copy(
                         depotGroesse = prefs.depotSize.toPlainString(),
-                        depotRisiko = prefs.riskPercent.toPlainString()
+                        // Locked preset shows the preset percent; Freie Eingabe shows the stored risk.
+                        depotRisiko = if (profile.isLocked) {
+                            profile.riskPercent.toPlainString()
+                        } else {
+                            prefs.riskPercent.toPlainString()
+                        },
+                        depotProfile = profile,
+                        isRisikoLocked = profile.isLocked
                     )
                 }
                 recalculate()
@@ -80,6 +89,25 @@ class CalculatorViewModel @Inject constructor(
         persistPrefs()
     }
 
+    /**
+     * Selecting a depot profile (DEPOT-02/03): a preset overwrites + locks the Depotrisiko field
+     * with its percent; Freie Eingabe sets it to 0,0 and unlocks it. Always recalculates and
+     * persists the active profile so it survives a relaunch (DEPOT-04).
+     */
+    fun onDepotProfileSelected(profile: DepotProfile) {
+        _uiState.update {
+            it.copy(
+                depotProfile = profile,
+                isRisikoLocked = profile.isLocked,
+                // All branches use the profile's own percent: presets carry their value,
+                // FREIE_EINGABE carries 0.0 → "0" (DEPOT-03).
+                depotRisiko = profile.riskPercent.toPlainString()
+            )
+        }
+        recalculate()
+        persistPrefs()
+    }
+
     fun onSpeichernClicked() {
         if (_uiState.value.result is CalculationResult.Success) {
             _uiState.update { it.copy(showSaveInput = true) }
@@ -94,7 +122,13 @@ class CalculatorViewModel @Inject constructor(
         val result = _uiState.value.result as? CalculationResult.Success ?: return
         val input = buildCurrentInput() ?: return
         viewModelScope.launch {
-            repository.saveCalculation(name, input, result, symbol = _uiState.value.linkedSymbol)
+            repository.saveCalculation(
+                name,
+                input,
+                result,
+                symbol = _uiState.value.linkedSymbol,
+                depotProfile = _uiState.value.depotProfile.id
+            )
             _uiState.update {
                 it.copy(showSaveInput = false, saveNameInput = "", savedSnackbar = true)
             }
@@ -209,7 +243,13 @@ class CalculatorViewModel @Inject constructor(
         val depot = state.depotGroesse.parseLocaleDouble() ?: return
         val risiko = state.depotRisiko.parseLocaleDouble() ?: return
         viewModelScope.launch {
-            prefsManager.save(UserPrefs(depotSize = depot, riskPercent = risiko))
+            prefsManager.save(
+                UserPrefs(
+                    depotSize = depot,
+                    riskPercent = risiko,
+                    depotProfile = state.depotProfile
+                )
+            )
         }
     }
 }
