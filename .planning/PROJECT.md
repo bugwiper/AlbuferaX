@@ -21,13 +21,21 @@ Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und b
 - [x] Gespeicherte Berechnungen können gelöscht werden
 - [x] Architektur ermöglicht einfaches Hinzufügen weiterer Berechnungsmethoden in der Zukunft
 
-### Active (Milestone v2)
+### Validated (Milestone v2 — shipped 2026-05-28)
 
-- [ ] Wertpapiersuche: Nutzer kann per Suche ein Wertpapier finden und den aktuellen Kurs ins Preisfeld übernehmen (QUOTE-01/02)
-- [ ] Preis-Status-Indikator: Manuell / Synchronisiert / Veraltet (>15 Min) mit Timestamp (QUOTE-03/04)
-- [ ] Symbol-Persistenz: Gespeicherte Berechnungen merken sich das verknüpfte Wertpapier (QUOTE-05)
-- [ ] Kurs aktualisieren: In der Detailansicht kann der Kurs einer gespeicherten Berechnung neu abgerufen werden (QUOTE-06)
-- [ ] Inline-Bearbeitung: Name, Stop, Depotgröße und Risiko einer gespeicherten Berechnung sind nachträglich editierbar (EDIT-01)
+- [x] Wertpapiersuche: Nutzer kann per Suche ein Wertpapier finden und den aktuellen Kurs ins Preisfeld übernehmen (QUOTE-01/02)
+- [x] Preis-Status-Indikator: Manuell / Synchronisiert / Veraltet (>15 Min) mit Timestamp (QUOTE-03/04)
+- [x] Symbol-Persistenz: Gespeicherte Berechnungen merken sich das verknüpfte Wertpapier (QUOTE-05)
+- [x] Kurs aktualisieren: In der Detailansicht kann der Kurs einer gespeicherten Berechnung neu abgerufen werden (QUOTE-06)
+- [x] Inline-Bearbeitung: Name, Stop, Depotgröße und Risiko einer gespeicherten Berechnung sind nachträglich editierbar (EDIT-01)
+
+### Active (Milestone v3 — Depot-Risikoprofile)
+
+- [ ] Dropdown "Depot" im Calculator (zwischen Stop und Depotgröße) zur Auswahl eines Risikoprofils (DEPOT-01)
+- [ ] Vordefinierte Profile setzen Depotrisiko und sperren das Feld: Konservativ 2,0 % / Spekulativ 1,0 % / Hohes-Risiko 0,5 % (DEPOT-02)
+- [ ] Eintrag "Freie Eingabe" setzt Depotrisiko auf 0,0 und gibt das Feld zur manuellen Eingabe frei (DEPOT-03)
+- [ ] Zuletzt gewählte Depot-Art wird gemerkt (DataStore) und beim Öffnen vorausgefüllt (DEPOT-04)
+- [ ] Depot-Art wird mit der Berechnung gespeichert (Room v2→v3) und im Detail-Screen read-only angezeigt (DEPOT-05)
 
 ### Out of Scope
 
@@ -36,6 +44,8 @@ Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und b
 - Automatische Hintergrund-Synchronisierung von Kursen
 - Echtzeit-Kurs-Streaming / Broker-Anbindung
 - iOS-Version — nur Android
+- Editierbares Depot-Dropdown im Detail-Screen — dort nur read-only Anzeige (v3)
+- Nutzerdefinierte/eigene Depot-Profile anlegen — feste Presets reichen (v3)
 
 ## Context
 
@@ -59,8 +69,11 @@ Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und b
 | Android-only (kein Flutter/React Native) | Nutzer hat Android Studio, will direkt testen und installieren | ✅ Confirmed |
 | Android 12+ als Mindestversion | Moderne APIs, weniger Aufwand, Nutzer hat aktuelles Gerät | ✅ Confirmed |
 | Lokal-only Persistenz | Kein Bedarf an Sync, einfachste Lösung | ✅ Confirmed |
-| Yahoo Finance unofficial API (kein Key) | leeway.tech kostenpflichtig; Yahoo bietet Suche + Kurs ohne Registrierung, globale Abdeckung | — Pending |
-| Stale-Threshold: 15 Minuten | Typisch für intraday Trading; Nutzer will zeitnahe Daten | — Pending |
+| Yahoo Finance unofficial API (kein Key) | leeway.tech kostenpflichtig; Yahoo bietet Suche + Kurs ohne Registrierung, globale Abdeckung | ✅ Confirmed (v2 shipped) |
+| Stale-Threshold: 15 Minuten | Typisch für intraday Trading; Nutzer will zeitnahe Daten | ✅ Confirmed (v2 shipped) |
+| Depot-Risikoprofile als feste Presets (2,0 / 1,0 / 0,5 %) + "Freie Eingabe" | Schnellere, fehlerfreie Risiko-Eingabe; Profile sperren das Feld, Freie Eingabe gibt es frei | — Pending (v3) |
+| Depot-Dropdown nur im Calculator, im Detail-Screen read-only Anzeige | Dropdown ist Eingabehilfe beim Neu-Berechnen; gespeicherte Berechnung zeigt die Depot-Art nur zur Information | — Pending (v3) |
+| Depot-Art persistiert (DataStore für "zuletzt genutzt" + Room-Spalte je Berechnung) | Konsistent mit bestehender Persistenz von Depotgröße/Depotrisiko; Migration v2→v3 | — Pending (v3) |
 
 ---
 
@@ -82,4 +95,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-05-28 — Milestone v2 started (Live-Kurse & Wertpapiersuche)*
+*Last updated: 2026-06-02 — Milestone v2 closed (Live-Kurse & Wertpapiersuche, shipped); Milestone v3 started (Depot-Risikoprofile)*

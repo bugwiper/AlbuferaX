@@ -1,10 +1,10 @@
 # ROADMAP: AlbuferaX
 
-**Current Milestone:** v2 — Live-Kurse & Wertpapiersuche
-**Previous Milestone:** v1 — Complete (2026-05-27)
+**Current Milestone:** v3 — Depot-Risikoprofile
+**Previous Milestones:** v1 — Complete (2026-05-27) · v2 — Complete (2026-05-28)
 **Granularity:** Coarse
 **Requirements coverage (v2):** 7/7 ✓
-**Updated:** 2026-05-28
+**Updated:** 2026-06-02
 
 ---
 
@@ -16,10 +16,10 @@
 
 ---
 
-## Milestone v2 — Live-Kurse & Wertpapiersuche
+## Milestone v2 — Live-Kurse & Wertpapiersuche — Complete (2026-05-28)
 
-- [ ] **Phase 4: Stock Search & Live Price** - Yahoo Finance API integration: symbol search, current price fetch, price status indicator, refresh button
-- [ ] **Phase 5: Quote in History & Edit** - Symbol persistence in saved calculations, price update from detail view, inline editing of saved calculation fields
+- [x] **Phase 4: Stock Search & Live Price** - Yahoo Finance API integration: symbol search, current price fetch, price status indicator, refresh button
+- [x] **Phase 5: Quote in History & Edit** - Symbol persistence in saved calculations, price update from detail view, inline editing of saved calculation fields
 
 ---
 
@@ -91,9 +91,9 @@ Plans:
   5. Manually editing the price field after a sync switches the status to **Manuell**
 **Plans**: 3 plans
 Plans:
-- [ ] 04-01-PLAN.md — Domain models + OkHttp + QuoteRepository + Hilt wiring
-- [ ] 04-02-PLAN.md — CalculatorViewModel + UiState extension (TDD: search, quote, refresh, clear)
-- [ ] 04-03-PLAN.md — Room migration v1→v2 + symbol persistence + CalculatorScreen UI + human-verify
+- [x] 04-01-PLAN.md — Domain models + OkHttp + QuoteRepository + Hilt wiring
+- [x] 04-02-PLAN.md — CalculatorViewModel + UiState extension (TDD: search, quote, refresh, clear)
+- [x] 04-03-PLAN.md — Room migration v1→v2 + symbol persistence + CalculatorScreen UI + human-verify
 
 **UI hint**: yes
 
@@ -109,8 +109,8 @@ Plans:
   5. The price status indicator (Manuell / Synchronisiert / Veraltet) is also visible in the detail view
 **Plans**: 2 plans
 Plans:
-- [ ] 05-01-PLAN.md — DetailViewModel extension: DAO update(), repository update(), edit state + live recalc + saveEdits() + refreshPrice() (TDD)
-- [ ] 05-02-PLAN.md — DetailScreen rewrite: editable fields, symbol row, price badge, refresh + save buttons + human-verify
+- [x] 05-01-PLAN.md — DetailViewModel extension: DAO update(), repository update(), edit state + live recalc + saveEdits() + refreshPrice() (TDD)
+- [x] 05-02-PLAN.md — DetailScreen rewrite: editable fields, symbol row, price badge, refresh + save buttons + human-verify
 
 **UI hint**: yes
 
@@ -123,5 +123,5 @@ Plans:
 | 1. Foundation & Architecture | 3/3 | Complete | 2026-05-25 |
 | 2. Core Calculator | 2/2 | Complete | 2026-05-27 |
 | 3. Save, History & Share | 3/3 | Complete | 2026-05-27 |
-| 4. Stock Search & Live Price | 0/TBD | Pending | — |
-| 5. Quote in History & Inline Edit | 0/TBD | Pending | — |
+| 4. Stock Search & Live Price | 3/3 | Complete | 2026-05-28 |
+| 5. Quote in History & Inline Edit | 2/2 | Complete | 2026-05-28 |
