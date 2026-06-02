@@ -1,9 +1,12 @@
 package com.albuferax.ui.calculator
 
 import com.albuferax.data.local.db.SavedCalculationEntity
+import com.albuferax.data.remote.IQuoteRepository
 import com.albuferax.data.repository.ICalculationRepository
 import com.albuferax.domain.model.CalculationInput
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.domain.model.DepotProfile
+import com.albuferax.domain.model.SearchResult
 import com.albuferax.domain.model.UserPrefs
 import com.albuferax.domain.strategy.PositionSizingStrategy
 import kotlinx.coroutines.Dispatchers
@@ -29,6 +32,7 @@ class CalculatorViewModelSaveTest {
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var fakePrefsManager: FakeUserPreferencesManager
     private lateinit var fakeRepository: FakeCalcRepository
+    private lateinit var fakeQuoteRepository: FakeCalcQuoteRepository
     private val strategy = PositionSizingStrategy()
 
     @Before
@@ -36,6 +40,7 @@ class CalculatorViewModelSaveTest {
         Dispatchers.setMain(testDispatcher)
         fakePrefsManager = FakeUserPreferencesManager()
         fakeRepository = FakeCalcRepository()
+        fakeQuoteRepository = FakeCalcQuoteRepository()
     }
 
     @After
@@ -45,7 +50,7 @@ class CalculatorViewModelSaveTest {
 
     private fun createVmWithSuccess(): CalculatorViewModel {
         fakePrefsManager.setPrefs(UserPrefs(depotSize = 10000.0, riskPercent = 1.0))
-        return CalculatorViewModel(strategy, fakePrefsManager, fakeRepository)
+        return CalculatorViewModel(strategy, fakePrefsManager, fakeRepository, fakeQuoteRepository)
     }
 
     // Test 1: saveCurrentCalculation calls repository with correct args
@@ -114,7 +119,7 @@ class CalculatorViewModelSaveTest {
     @Test
     fun `onSpeichernClicked does nothing when result is null`() = runTest {
         fakePrefsManager.setPrefs(UserPrefs(depotSize = 0.0, riskPercent = 0.0))
-        val vm = CalculatorViewModel(strategy, fakePrefsManager, fakeRepository)
+        val vm = CalculatorViewModel(strategy, fakePrefsManager, fakeRepository, fakeQuoteRepository)
         advanceUntilIdle()
         // No kurs/stop set → result is null
 
@@ -152,18 +157,41 @@ class CalculatorViewModelSaveTest {
         vm.onSnackbarShown()
         assertFalse(vm.uiState.first().savedSnackbar)
     }
+
+    // Test 6 (DEPOT-05): save persists the active profile id
+    @Test
+    fun `saveCurrentCalculation passes active profile id to repository`() = runTest {
+        val vm = createVmWithSuccess()
+        advanceUntilIdle()
+        vm.onKursChanged("52.0")
+        vm.onStopChanged("50.0")
+        vm.onDepotProfileSelected(DepotProfile.KONSERVATIV)
+        advanceUntilIdle()
+
+        vm.saveCurrentCalculation("X")
+        advanceUntilIdle()
+
+        assertEquals("KONSERVATIV", fakeRepository.lastSaved?.depotProfile)
+    }
 }
 
 // ---------------------------------------------------------------------------
 // Fake ICalculationRepository for tests
 // ---------------------------------------------------------------------------
 
-data class SavedCall(val name: String, val input: CalculationInput, val result: CalculationResult.Success)
+data class SavedCall(
+    val name: String,
+    val input: CalculationInput,
+    val result: CalculationResult.Success,
+    val symbol: String? = null,
+    val depotProfile: String? = null
+)
 
 class FakeCalcRepository : ICalculationRepository {
     private val _savedFlow = MutableStateFlow<List<SavedCalculationEntity>>(emptyList())
     var lastSaved: SavedCall? = null
     var deletedId: Long? = null
+    var updatedEntity: SavedCalculationEntity? = null
     private val store = mutableMapOf<Long, SavedCalculationEntity>()
 
     override fun getAllSaved(): Flow<List<SavedCalculationEntity>> = _savedFlow
@@ -175,7 +203,7 @@ class FakeCalcRepository : ICalculationRepository {
         symbol: String?,
         depotProfile: String?
     ): Long {
-        lastSaved = SavedCall(name, input, result)
+        lastSaved = SavedCall(name, input, result, symbol, depotProfile)
         return 1L
     }
 
@@ -184,6 +212,12 @@ class FakeCalcRepository : ICalculationRepository {
     }
 
     override suspend fun getById(id: Long): SavedCalculationEntity? = store[id]
+
+    override suspend fun update(entity: SavedCalculationEntity) {
+        updatedEntity = entity
+        store[entity.id] = entity
+        _savedFlow.value = store.values.toList()
+    }
 
     fun putEntity(entity: SavedCalculationEntity) {
         store[entity.id] = entity
