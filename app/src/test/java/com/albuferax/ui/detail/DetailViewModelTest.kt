@@ -268,6 +268,62 @@ class DetailViewModelTest {
         assertTrue("priceStatus should be Manuell", state.priceStatus is PriceStatus.Manuell)
         assertNotNull("error should be set", state.error)
     }
+
+    // ---------------------------------------------------------------------------
+    // NEW tests (Plan 06-04, DEPOT-05) — read-only depotProfileLabel derivation
+    // ---------------------------------------------------------------------------
+
+    // Test 12: stored profile id maps to its label (D-05)
+    @Test
+    fun `init maps stored KONSERVATIV profile to its label`() = runTest {
+        fakeRepository.putEntity(testEntity.copy(depotProfile = "KONSERVATIV"))
+        val vm = createViewModel(1L)
+        advanceUntilIdle()
+
+        val state = vm.uiState.first()
+        assertEquals("Konservatives Depot (2,0 %)", state.depotProfileLabel)
+    }
+
+    // Test 13: FREIE_EINGABE stored profile maps to "Freie Eingabe"
+    @Test
+    fun `init maps stored FREIE_EINGABE profile to Freie Eingabe label`() = runTest {
+        fakeRepository.putEntity(testEntity.copy(depotProfile = "FREIE_EINGABE"))
+        val vm = createViewModel(1L)
+        advanceUntilIdle()
+
+        val state = vm.uiState.first()
+        assertEquals("Freie Eingabe", state.depotProfileLabel)
+    }
+
+    // Test 14 (D-06): NULL stored profile (pre-migration row) maps to "Freie Eingabe"
+    @Test
+    fun `init maps NULL stored profile to Freie Eingabe label`() = runTest {
+        // testEntity has depotProfile = null (default)
+        fakeRepository.putEntity(testEntity)
+        val vm = createViewModel(1L)
+        advanceUntilIdle()
+
+        val state = vm.uiState.first()
+        assertEquals("Freie Eingabe", state.depotProfileLabel)
+    }
+
+    // Test 15 (no re-classification): editing the risk field does NOT change the label
+    @Test
+    fun `onRiskPercentChanged does not re-classify the depotProfileLabel`() = runTest {
+        fakeRepository.putEntity(testEntity.copy(depotProfile = "KONSERVATIV"))
+        val vm = createViewModel(1L)
+        advanceUntilIdle()
+
+        vm.onRiskPercentChanged("0,5")
+        advanceUntilIdle()
+
+        val state = vm.uiState.first()
+        assertEquals(
+            "label reflects save-time profile, not the edited risk value",
+            "Konservatives Depot (2,0 %)",
+            state.depotProfileLabel
+        )
+    }
 }
 
 // ---------------------------------------------------------------------------
