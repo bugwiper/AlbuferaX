@@ -56,11 +56,11 @@
 
 ### Depot / Risikoprofil
 
-- [ ] **DEPOT-01**: Im Kalkulator-Screen gibt es zwischen dem Feld "Stop" und dem Feld "Depotgröße" eine Dropdown-Box "Depot", über die der Nutzer ein Risikoprofil auswählt
-- [ ] **DEPOT-02**: Auswahl eines vordefinierten Profils setzt das Feld "Depotrisiko" auf den zugehörigen Wert und sperrt es gegen manuelle Eingabe: "Konservatives Depot (2,0 %)" → 2,0 | "Spekulatives Depot (1,0 %)" → 1,0 | "Hohes-Risiko-Depot (0,5 %)" → 0,5
-- [ ] **DEPOT-03**: Auswahl des Eintrags "Freie Eingabe" setzt "Depotrisiko" auf 0,0 und gibt das Feld zur manuellen Bearbeitung frei
-- [ ] **DEPOT-04**: Die zuletzt gewählte Depot-Art wird gemerkt (DataStore) und ist beim nächsten Öffnen des Kalkulators wieder vorausgewählt (inkl. korrekter Sperr-/Frei-Logik des Depotrisiko-Felds)
-- [ ] **DEPOT-05**: Die gewählte Depot-Art wird mit der Berechnung gespeichert (Room-Migration v2→v3) und in der Detailansicht einer gespeicherten Berechnung read-only angezeigt
+- [x] **DEPOT-01**: Im Kalkulator-Screen gibt es zwischen dem Feld "Stop" und dem Feld "Depotgröße" eine Dropdown-Box "Depot", über die der Nutzer ein Risikoprofil auswählt
+- [x] **DEPOT-02**: Auswahl eines vordefinierten Profils setzt das Feld "Depotrisiko" auf den zugehörigen Wert und sperrt es gegen manuelle Eingabe: "Konservatives Depot (2,0 %)" → 2,0 | "Spekulatives Depot (1,0 %)" → 1,0 | "Hohes-Risiko-Depot (0,5 %)" → 0,5
+- [x] **DEPOT-03**: Auswahl des Eintrags "Freie Eingabe" setzt "Depotrisiko" auf 0,0 und gibt das Feld zur manuellen Bearbeitung frei
+- [x] **DEPOT-04**: Die zuletzt gewählte Depot-Art wird gemerkt (DataStore) und ist beim nächsten Öffnen des Kalkulators wieder vorausgewählt (inkl. korrekter Sperr-/Frei-Logik des Depotrisiko-Felds)
+- [x] **DEPOT-05**: Die gewählte Depot-Art wird mit der Berechnung gespeichert (Room-Migration v2→v3) und in der Detailansicht einer gespeicherten Berechnung read-only angezeigt
 
 ### Backlog (noch kein Milestone)
 
@@ -109,8 +109,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | QUOTE-05 | Phase 4 | Complete |
 | QUOTE-06 | Phase 5 | Complete |
 | EDIT-01 | Phase 5 | Complete |
-| DEPOT-01 | Phase 6 | Pending |
-| DEPOT-02 | Phase 6 | Pending |
-| DEPOT-03 | Phase 6 | Pending |
-| DEPOT-04 | Phase 6 | Pending |
-| DEPOT-05 | Phase 6 | Pending |
+| DEPOT-01 | Phase 6 | Complete |
+| DEPOT-02 | Phase 6 | Complete |
+| DEPOT-03 | Phase 6 | Complete |
+| DEPOT-04 | Phase 6 | Complete |
+| DEPOT-05 | Phase 6 | Complete |

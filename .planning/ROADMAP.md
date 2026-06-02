@@ -25,7 +25,7 @@
 
 ## Milestone v3 — Depot-Risikoprofile
 
-- [ ] **Phase 6: Depot Risk Profiles** - "Depot" dropdown in calculator (preset profiles lock the risk field, "Freie Eingabe" frees it), last-used profile remembered via DataStore, and chosen profile saved per calculation (Room v2→v3) shown read-only in the detail view
+- [x] **Phase 6: Depot Risk Profiles** - "Depot" dropdown in calculator (preset profiles lock the risk field, "Freie Eingabe" frees it), last-used profile remembered via DataStore, and chosen profile saved per calculation (Room v2→v3) shown read-only in the detail view (completed 2026-06-02)
 
 ---
 
@@ -158,16 +158,16 @@ Plans:
 **Plans**: 4 plansPlans:
 **Wave 1**
 
-- [ ] 06-01-PLAN.md — DepotProfile domain enum (TDD): stable id <-> label <-> percent, isLocked, fromId, DEFAULT
+- [x] 06-01-PLAN.md — DepotProfile domain enum (TDD): stable id <-> label <-> percent, isLocked, fromId, DEFAULT
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 06-02-PLAN.md — Persistence: Room v2->v3 migration + entity column + DI registration + repository save param + DataStore profile key
+- [x] 06-02-PLAN.md — Persistence: Room v2->v3 migration + entity column + DI registration + repository save param + DataStore profile key
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 06-03-PLAN.md — Calculator wiring (TDD): Depot dropdown, set+lock/unlock risk, first-launch + restore, save with profile id + human-verify
-- [ ] 06-04-PLAN.md — Detail read-only profile header (TDD): depotProfileLabel, NULL -> Freie Eingabe + human-verify
+- [x] 06-03-PLAN.md — Calculator wiring (TDD): Depot dropdown, set+lock/unlock risk, first-launch + restore, save with profile id + human-verify
+- [x] 06-04-PLAN.md — Detail read-only profile header (TDD): depotProfileLabel, NULL -> Freie Eingabe + human-verify
 
 **UI hint**: yes
 
@@ -182,4 +182,4 @@ Plans:
 | 3. Save, History & Share | 3/3 | Complete | 2026-05-27 |
 | 4. Stock Search & Live Price | 3/3 | Complete | 2026-05-28 |
 | 5. Quote in History & Inline Edit | 2/2 | Complete | 2026-05-28 |
-| 6. Depot Risk Profiles | 0/4 | Planned | - |
+| 6. Depot Risk Profiles | 4/4 | Complete    | 2026-06-02 |
