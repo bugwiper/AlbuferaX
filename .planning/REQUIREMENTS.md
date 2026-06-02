@@ -38,16 +38,29 @@
 
 ### Quote / Kurslookup
 
-- [ ] **QUOTE-01**: Nutzer kann im Kalkulator-Screen nach einem Wertpapier suchen (Name oder Symbol, z.B. "Apple" oder "AAPL") und erhält eine Trefferliste mit Symbol, Name und Börsenplatz — via Yahoo Finance API (keine Registrierung)
-- [ ] **QUOTE-02**: Nutzer kann ein Suchergebnis auswählen; der aktuelle Kurs wird in das Preisfeld übernommen, das interne Symbol (z.B. `SAP.DE`) wird gespeichert. Das Preisfeld bleibt manuell editierbar.
-- [ ] **QUOTE-03**: Das Preisfeld zeigt einen Status-Indikator an: **Manuell** (kein Symbol / Wert nach Sync geändert) | **Synchronisiert** (Kurs aus API, ≤ 15 Min alt, Timestamp sichtbar) | **Veraltet** (Kurs aus API, > 15 Min alt, Timestamp + Warnung)
-- [ ] **QUOTE-04**: Ist ein Symbol im Kalkulator verknüpft, erscheint ein Refresh-Button um den Kurs erneut abzurufen und den Timestamp zu aktualisieren
-- [ ] **QUOTE-05**: Wird eine Berechnung gespeichert während ein Symbol verknüpft ist, wird das Symbol mit der Berechnung persistiert
-- [ ] **QUOTE-06**: In der Detailansicht einer gespeicherten Berechnung mit verknüpftem Symbol gibt es einen "Kurs aktualisieren"-Button, der den aktuellen Kurs abruft und die Berechnung aktualisiert
+- [x] **QUOTE-01**: Nutzer kann im Kalkulator-Screen nach einem Wertpapier suchen (Name oder Symbol, z.B. "Apple" oder "AAPL") und erhält eine Trefferliste mit Symbol, Name und Börsenplatz — via Yahoo Finance API (keine Registrierung)
+- [x] **QUOTE-02**: Nutzer kann ein Suchergebnis auswählen; der aktuelle Kurs wird in das Preisfeld übernommen, das interne Symbol (z.B. `SAP.DE`) wird gespeichert. Das Preisfeld bleibt manuell editierbar.
+- [x] **QUOTE-03**: Das Preisfeld zeigt einen Status-Indikator an: **Manuell** (kein Symbol / Wert nach Sync geändert) | **Synchronisiert** (Kurs aus API, ≤ 15 Min alt, Timestamp sichtbar) | **Veraltet** (Kurs aus API, > 15 Min alt, Timestamp + Warnung)
+- [x] **QUOTE-04**: Ist ein Symbol im Kalkulator verknüpft, erscheint ein Refresh-Button um den Kurs erneut abzurufen und den Timestamp zu aktualisieren
+- [x] **QUOTE-05**: Wird eine Berechnung gespeichert während ein Symbol verknüpft ist, wird das Symbol mit der Berechnung persistiert
+- [x] **QUOTE-06**: In der Detailansicht einer gespeicherten Berechnung mit verknüpftem Symbol gibt es einen "Kurs aktualisieren"-Button, der den aktuellen Kurs abruft und die Berechnung aktualisiert
 
 ### Edit / Nachträgliche Bearbeitung
 
-- [ ] **EDIT-01**: Nutzer kann in der Detailansicht einer gespeicherten Berechnung Name, Stop, Depotgröße und Depotrisiko nachträglich bearbeiten; die Ergebnisse werden live neu berechnet und gespeichert
+- [x] **EDIT-01**: Nutzer kann in der Detailansicht einer gespeicherten Berechnung Name, Stop, Depotgröße und Depotrisiko nachträglich bearbeiten; die Ergebnisse werden live neu berechnet und gespeichert
+
+## v3 Requirements
+
+**Milestone:** v3 — Depot-Risikoprofile
+**Defined:** 2026-06-02
+
+### Depot / Risikoprofil
+
+- [ ] **DEPOT-01**: Im Kalkulator-Screen gibt es zwischen dem Feld "Stop" und dem Feld "Depotgröße" eine Dropdown-Box "Depot", über die der Nutzer ein Risikoprofil auswählt
+- [ ] **DEPOT-02**: Auswahl eines vordefinierten Profils setzt das Feld "Depotrisiko" auf den zugehörigen Wert und sperrt es gegen manuelle Eingabe: "Konservatives Depot (2,0 %)" → 2,0 | "Spekulatives Depot (1,0 %)" → 1,0 | "Hohes-Risiko-Depot (0,5 %)" → 0,5
+- [ ] **DEPOT-03**: Auswahl des Eintrags "Freie Eingabe" setzt "Depotrisiko" auf 0,0 und gibt das Feld zur manuellen Bearbeitung frei
+- [ ] **DEPOT-04**: Die zuletzt gewählte Depot-Art wird gemerkt (DataStore) und ist beim nächsten Öffnen des Kalkulators wieder vorausgewählt (inkl. korrekter Sperr-/Frei-Logik des Depotrisiko-Felds)
+- [ ] **DEPOT-05**: Die gewählte Depot-Art wird mit der Berechnung gespeichert (Room-Migration v2→v3) und in der Detailansicht einer gespeicherten Berechnung read-only angezeigt
 
 ### Backlog (noch kein Milestone)
 
@@ -89,10 +102,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SHARE-02 | Phase 3 | Complete |
 | SHARE-03 | Phase 3 | Complete |
 | ARCH-01 | Phase 1 | Complete |
-| QUOTE-01 | Phase 4 | Pending |
-| QUOTE-02 | Phase 4 | Pending |
-| QUOTE-03 | Phase 4 | Pending |
-| QUOTE-04 | Phase 4 | Pending |
-| QUOTE-05 | Phase 4 | Pending |
-| QUOTE-06 | Phase 5 | Pending |
-| EDIT-01 | Phase 5 | Pending |
+| QUOTE-01 | Phase 4 | Complete |
+| QUOTE-02 | Phase 4 | Complete |
+| QUOTE-03 | Phase 4 | Complete |
+| QUOTE-04 | Phase 4 | Complete |
+| QUOTE-05 | Phase 4 | Complete |
+| QUOTE-06 | Phase 5 | Complete |
+| EDIT-01 | Phase 5 | Complete |
+| DEPOT-01 | Phase 6 | Pending |
+| DEPOT-02 | Phase 6 | Pending |
+| DEPOT-03 | Phase 6 | Pending |
+| DEPOT-04 | Phase 6 | Pending |
+| DEPOT-05 | Phase 6 | Pending |
