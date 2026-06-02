@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v3
 milestone_name: — Depot-Risikoprofile
 status: planning
-last_updated: "2026-06-02T11:40:19.243Z"
-last_activity: 2026-06-02 — v3 roadmap created (single phase)
+last_updated: "2026-06-02T11:58:42.745Z"
+last_activity: 2026-06-02 — Phase 6 context discussion complete
 progress:
   total_phases: 6
   completed_phases: 5
