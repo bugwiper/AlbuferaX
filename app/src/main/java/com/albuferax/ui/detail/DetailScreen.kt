@@ -136,6 +136,17 @@ fun DetailScreen(
                     )
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
+                        // Read-only depot profile header (DEPOT-05, D-05): reflects the
+                        // profile this calculation was saved with. NULL/legacy -> "Freie Eingabe".
+                        // Not a dropdown and not a DetailRow — purely informational.
+                        Text(
+                            uiState.depotProfileLabel,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                        Spacer(Modifier.height(8.dp))
+
                         Text(
                             "Eingaben",
                             style = MaterialTheme.typography.titleSmall,
