@@ -20,6 +20,7 @@ data class SavedCalculationEntity(
     val savedAt: Long = System.currentTimeMillis(),
     val symbol: String? = null,
     val priceTimestamp: Long? = null,
+    val depotProfile: String? = null,
 )
 
 // Mapper: entity → domain (used in Repository)
@@ -35,7 +36,8 @@ fun CalculationResult.Success.toEntity(
     name: String,
     input: CalculationInput,
     symbol: String? = null,
-    priceTimestamp: Long? = null
+    priceTimestamp: Long? = null,
+    depotProfile: String? = null
 ): SavedCalculationEntity = SavedCalculationEntity(
     name = name,
     currentPrice = input.currentPrice,
@@ -47,4 +49,5 @@ fun CalculationResult.Success.toEntity(
     positionValue = positionValue,
     symbol = symbol,
     priceTimestamp = priceTimestamp,
+    depotProfile = depotProfile,
 )
