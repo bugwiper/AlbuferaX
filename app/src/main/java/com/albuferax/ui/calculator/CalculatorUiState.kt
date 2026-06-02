@@ -14,9 +14,6 @@ data class CalculatorUiState(
     val isRisikoLocked: Boolean = true,
     val result: CalculationResult? = null,   // null = incomplete inputs, show greyed card
     val stopError: String? = null,           // non-null = show inline error under Stop field
-    val showSaveInput: Boolean = false,
-    val saveNameInput: String = "",
-    val savedSnackbar: Boolean = false,
     val linkedSymbol: String? = null,
     val priceStatus: PriceStatus = PriceStatus.Manuell,
     val searchQuery: String = "",

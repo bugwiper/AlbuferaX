@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.albuferax.data.local.prefs.IUserPreferencesManager
 import com.albuferax.data.remote.IQuoteRepository
-import com.albuferax.data.repository.ICalculationRepository
 import com.albuferax.domain.model.CalculationInput
 import com.albuferax.domain.model.CalculationResult
 import com.albuferax.domain.model.DepotProfile
@@ -32,7 +31,6 @@ private fun Double.toPlainString() =
 class CalculatorViewModel @Inject constructor(
     private val strategy: CalculationStrategy,
     private val prefsManager: IUserPreferencesManager,
-    private val repository: ICalculationRepository,
     private val quoteRepository: IQuoteRepository
 ) : ViewModel() {
 
@@ -111,37 +109,6 @@ class CalculatorViewModel @Inject constructor(
         persistPrefs()
     }
 
-    fun onSpeichernClicked() {
-        if (_uiState.value.result is CalculationResult.Success) {
-            _uiState.update { it.copy(showSaveInput = true) }
-        }
-    }
-
-    fun onSaveNameChanged(name: String) {
-        _uiState.update { it.copy(saveNameInput = name) }
-    }
-
-    fun saveCurrentCalculation(name: String) {
-        val result = _uiState.value.result as? CalculationResult.Success ?: return
-        val input = buildCurrentInput() ?: return
-        viewModelScope.launch {
-            repository.saveCalculation(
-                name,
-                input,
-                result,
-                symbol = _uiState.value.linkedSymbol,
-                depotProfile = _uiState.value.depotProfile.id
-            )
-            _uiState.update {
-                it.copy(showSaveInput = false, saveNameInput = "", savedSnackbar = true)
-            }
-        }
-    }
-
-    fun onSnackbarShown() {
-        _uiState.update { it.copy(savedSnackbar = false) }
-    }
-
     fun onSearchQueryChanged(query: String) {
         searchJob?.cancel()
         _uiState.update { it.copy(searchQuery = query) }
@@ -208,15 +175,6 @@ class CalculatorViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoadingPrice = false) }
             }
         }
-    }
-
-    private fun buildCurrentInput(): CalculationInput? {
-        val state = _uiState.value
-        val kurs = state.kurs.parseLocaleDouble() ?: return null
-        val stop = state.stop.parseLocaleDouble() ?: return null
-        val depot = state.depotGroesse.parseLocaleDouble() ?: return null
-        val risiko = state.depotRisiko.parseLocaleDouble() ?: return null
-        return CalculationInput(kurs, stop, depot, risiko)
     }
 
     private fun String.parseLocaleDouble(): Double? =

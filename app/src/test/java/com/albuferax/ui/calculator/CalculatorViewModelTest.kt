@@ -46,11 +46,10 @@ class CalculatorViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private val fakeRepository = FakeCalcRepository()
     private val fakeQuoteRepository = FakeCalcQuoteRepository()
 
     private fun createViewModel() =
-        CalculatorViewModel(strategy, fakePrefsManager, fakeRepository, fakeQuoteRepository)
+        CalculatorViewModel(strategy, fakePrefsManager, fakeQuoteRepository)
 
     // Test 1 — Happy path
     @Test
