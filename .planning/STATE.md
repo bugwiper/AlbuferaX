@@ -3,7 +3,7 @@ gsd_state_version: 1.0
 milestone: v4
 milestone_name: — Vereinfachung
 status: planning
-last_updated: "2026-06-02T15:37:20.588Z"
+last_updated: "2026-06-02T15:51:05.543Z"
 last_activity: 2026-06-02 — v4 roadmap created (Phases 7–8, 10/10 requirements mapped)
 progress:
   total_phases: 8
