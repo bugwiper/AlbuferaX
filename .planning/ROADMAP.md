@@ -33,7 +33,7 @@
 
 **Milestone Goal:** Die App auf den reinen, blitzschnellen Positionsgrößen-Rechner reduzieren. Speichern, Verlauf, Detail-Ansicht und Teilen werden vollständig entfernt; die Room-Datenbank wird mitsamt Migrationen und Dependency ausgebaut. Der Calculator-Kern (inkl. Wertpapiersuche, Preis-Status, Depot-Dropdown und DataStore-Prefills) bleibt unverändert funktionsfähig.
 
-- [ ] **Phase 7: Feature-Rückbau (UI & Navigation)** - Speichern-Button, History-Screen, Detail-Screen und Teilen/Kopieren werden aus dem UI und der Navigation entfernt; der Calculator bleibt als alleiniger Screen voll funktionsfähig
+- [x] **Phase 7: Feature-Rückbau (UI & Navigation)** - Speichern-Button, History-Screen, Detail-Screen und Teilen/Kopieren werden aus dem UI und der Navigation entfernt; der Calculator bleibt als alleiniger Screen voll funktionsfähig (completed 2026-06-02)
 - [ ] **Phase 8: Daten- & Room-Rückbau** - Per-Berechnung-Persistenz (Symbol, Depot-Art) und die komplette Room-Schicht (Entity, DAO, AppDatabase, Migrationen, Schema-JSONs, Room/KSP-Dependency) werden entfernt; die App baut, startet und rechnet ohne Room
 
 ---
@@ -204,7 +204,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 07-02-PLAN.md — Logik-Rückbau: CalculatorViewModel von Persistenz entkoppeln (D-01) + CalculatorUiState-Save-Felder, Repository-Abstraktion + @Binds löschen (D-02), tote Save-Tests entfernen (D-08), KEEP-Tests grün halten
+- [x] 07-02-PLAN.md — Logik-Rückbau: CalculatorViewModel von Persistenz entkoppeln (D-01) + CalculatorUiState-Save-Felder, Repository-Abstraktion + @Binds löschen (D-02), tote Save-Tests entfernen (D-08), KEEP-Tests grün halten
 
 **UI hint**: yes
 
@@ -238,5 +238,5 @@ Phases execute in numeric order: 7 → 8
 | 4. Stock Search & Live Price | 3/3 | Complete | 2026-05-28 |
 | 5. Quote in History & Inline Edit | 2/2 | Complete | 2026-05-28 |
 | 6. Depot Risk Profiles | 4/4 | Complete | 2026-06-02 |
-| 7. Feature-Rückbau (UI & Navigation) | 1/2 | In Progress|  |
+| 7. Feature-Rückbau (UI & Navigation) | 2/2 | Complete   | 2026-06-02 |
 | 8. Daten- & Room-Rückbau | 0/TBD | Not started | - |
