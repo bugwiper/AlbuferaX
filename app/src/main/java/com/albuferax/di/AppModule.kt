@@ -32,6 +32,6 @@ object AppModule {
     fun providesSavedCalculationDao(db: AppDatabase): SavedCalculationDao =
         db.savedCalculationDao()
 
-    // UserPreferencesManager and CalculationRepository use @Inject constructor + @Singleton
-    // so Hilt wires them automatically — no @Provides needed for those.
+    // UserPreferencesManager uses @Inject constructor + @Singleton
+    // so Hilt wires it automatically — no @Provides needed.
 }
