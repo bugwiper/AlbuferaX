@@ -200,7 +200,7 @@ Plans:
 Plans:
 **Wave 1**
 
-- [ ] 07-01-PLAN.md — UI- & Navigations-Rückbau: History-/Detail-Composables+ViewModels löschen (inkl. ACTION_SEND/Clipboard), CalculatorScreen-Action-Buttons/Save-Feld/History-Sheet entfernen, NavHost auf Calculator-Ziel reduzieren
+- [x] 07-01-PLAN.md — UI- & Navigations-Rückbau: History-/Detail-Composables+ViewModels löschen (inkl. ACTION_SEND/Clipboard), CalculatorScreen-Action-Buttons/Save-Feld/History-Sheet entfernen, NavHost auf Calculator-Ziel reduzieren
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -238,5 +238,5 @@ Phases execute in numeric order: 7 → 8
 | 4. Stock Search & Live Price | 3/3 | Complete | 2026-05-28 |
 | 5. Quote in History & Inline Edit | 2/2 | Complete | 2026-05-28 |
 | 6. Depot Risk Profiles | 4/4 | Complete | 2026-06-02 |
-| 7. Feature-Rückbau (UI & Navigation) | 0/2 | Not started | - |
+| 7. Feature-Rückbau (UI & Navigation) | 1/2 | In Progress|  |
 | 8. Daten- & Room-Rückbau | 0/TBD | Not started | - |

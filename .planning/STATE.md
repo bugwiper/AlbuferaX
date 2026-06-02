@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v4
 milestone_name: — Vereinfachung
-status: planning
-last_updated: "2026-06-02T15:51:05.543Z"
-last_activity: 2026-06-02 — v4 roadmap created (Phases 7–8, 10/10 requirements mapped)
+status: executing
+last_updated: "2026-06-02T15:54:12.865Z"
+last_activity: 2026-06-02 -- Phase 07 execution started
 progress:
   total_phases: 8
   completed_phases: 0
-  total_plans: 0
+  total_plans: 2
   completed_plans: 0
   percent: 0
 ---
@@ -24,16 +24,16 @@ progress:
 
 **Core value:** Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
-**Current focus:** v4 teardown — die App auf den reinen Positionsgrößen-Rechner reduzieren (Speichern, Verlauf, Detail, Teilen + Room komplett entfernen). Roadmap erstellt: 2 Phasen (7, 8).
+**Current focus:** Phase 07 — feature-r-ckbau-ui-navigation
 
 ---
 
 ## Current Position
 
-Phase: Not started (roadmap created)
-Plan: —
-Status: Roadmap complete — ready to plan Phase 7
-Last activity: 2026-06-02 — v4 roadmap created (Phases 7–8, 10/10 requirements mapped)
+Phase: 07 (feature-r-ckbau-ui-navigation) — EXECUTING
+Plan: 1 of 2
+Status: Executing Phase 07
+Last activity: 2026-06-02 -- Phase 07 execution started
 
 ## Next Steps
 
