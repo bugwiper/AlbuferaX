@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.albuferax.data.local.db.SavedCalculationEntity
 import com.albuferax.data.remote.IQuoteRepository
 import com.albuferax.data.repository.ICalculationRepository
+import com.albuferax.domain.model.DepotProfile
 import com.albuferax.domain.model.PriceStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -37,7 +38,14 @@ data class DetailUiState(
     val priceTimestamp: Long? = null,
     val isLoadingPrice: Boolean = false,
     val isSaving: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    /**
+     * Read-only label of the profile this calculation was saved with (DEPOT-05).
+     * Derived once in [DetailViewModel.init] from the stored profile id; NULL/legacy
+     * ids degrade to "Freie Eingabe" (D-06). Never re-computed on edit — it reflects
+     * the save-time profile, not the currently-edited risk value.
+     */
+    val depotProfileLabel: String = "Freie Eingabe"
 )
 
 @HiltViewModel
@@ -87,7 +95,8 @@ class DetailViewModel @Inject constructor(
                     positionValue = entity.positionValue,
                     linkedSymbol = entity.symbol,
                     priceStatus = priceStatus,
-                    priceTimestamp = entity.priceTimestamp
+                    priceTimestamp = entity.priceTimestamp,
+                    depotProfileLabel = DepotProfile.fromId(entity.depotProfile).label
                 )
             }
         }
