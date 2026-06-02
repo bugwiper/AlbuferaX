@@ -1,16 +1,16 @@
 ---
 gsd_state_version: 1.0
-milestone: v3
-milestone_name: — Depot-Risikoprofile
-status: Awaiting next milestone
-last_updated: "2026-06-02T14:35:40.904Z"
-last_activity: 2026-06-02 — Milestone v3 completed and archived
+milestone: v4
+milestone_name: Vereinfachung (Rückbau)
+status: planning
+last_updated: "2026-06-02T15:16:07.880Z"
+last_activity: 2026-06-02
 progress:
-  total_phases: 6
-  completed_phases: 6
-  total_plans: 17
-  completed_plans: 17
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # STATE: AlbuferaX
@@ -30,10 +30,10 @@ progress:
 
 ## Current Position
 
-Phase: Milestone v3 complete
+Phase: Not started (defining requirements)
 Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-06-02 — Milestone v3 completed and archived
+Status: Defining requirements
+Last activity: 2026-06-02 — Milestone v4 started
 
 ## Next Steps
 

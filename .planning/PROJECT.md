@@ -8,6 +8,20 @@ Eine Android App für aktive Trader, die schnell die optimale Positionsgröße f
 
 Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
+## Current Milestone: v4 Vereinfachung (Rückbau)
+
+**Goal:** Die App auf den reinen, blitzschnellen Positionsgrößen-Rechner reduzieren — Speichern, Verlauf, Detail-Ansicht und Teilen werden vollständig entfernt.
+
+**Target changes:**
+- Speichern-Button + Speicher-Logik entfernen
+- Verlauf-Button + Verlaufsliste (History-Screen) entfernen
+- Detail-Screen entfernen (inkl. Inline-Bearbeitung & Kurs-Refresh im Detail)
+- Teilen-Funktion (Android Share) entfernen
+- Persistenz pro Berechnung entfernen (Symbol, Depot-Art je gespeicherter Berechnung)
+- Room-Datenbank vollständig entfernen (Entity, DAO, DB, Migrationen, Dependency)
+
+**Bleibt erhalten:** Calculator-Screen mit Wertpapiersuche + Kursübernahme, Preis-Status-Indikator, Depot-Dropdown (Risikoprofile), DataStore-Prefills (zuletzt genutzte Depotgröße/Risiko/Depot-Art).
+
 ## Requirements
 
 ### Validated (Milestone v1 — shipped 2026-05-27)
@@ -97,4 +111,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-02 — after v3 (Depot-Risikoprofile) milestone shipped*
+*Last updated: 2026-06-02 — milestone v4 (Vereinfachung / Rückbau) started*
