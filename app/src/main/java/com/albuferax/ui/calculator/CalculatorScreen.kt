@@ -27,6 +27,9 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -57,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.domain.model.DepotProfile
 import com.albuferax.domain.model.PriceStatus
 import com.albuferax.ui.history.HistoryBottomSheet
 import com.albuferax.ui.history.HistoryViewModel
@@ -237,7 +241,45 @@ fun CalculatorScreen(
 
             Spacer(Modifier.height(8.dp))
 
-            // Field 3: Depotgröße
+            // Field 3: Depot profile dropdown (DEPOT-01) — between Stop and Depotgröße
+            var depotMenuExpanded by remember { mutableStateOf(false) }
+            ExposedDropdownMenuBox(
+                expanded = depotMenuExpanded,
+                onExpandedChange = { depotMenuExpanded = it }
+            ) {
+                OutlinedTextField(
+                    value = uiState.depotProfile.label,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Depot") },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = depotMenuExpanded)
+                    },
+                    singleLine = true,
+                    modifier = Modifier
+                        .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                        .fillMaxWidth()
+                )
+                DropdownMenu(
+                    expanded = depotMenuExpanded,
+                    onDismissRequest = { depotMenuExpanded = false },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    DepotProfile.entries.forEach { profile ->
+                        DropdownMenuItem(
+                            text = { Text(profile.label) },
+                            onClick = {
+                                viewModel.onDepotProfileSelected(profile)
+                                depotMenuExpanded = false
+                            }
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            // Field 4: Depotgröße
             OutlinedTextField(
                 value = uiState.depotGroesse,
                 onValueChange = { viewModel.onDepotGroesseChanged(it) },
@@ -255,12 +297,13 @@ fun CalculatorScreen(
 
             Spacer(Modifier.height(8.dp))
 
-            // Field 4: Depotrisiko
+            // Field 5: Depotrisiko (greyed/disabled when a preset locks it, D-04)
             OutlinedTextField(
                 value = uiState.depotRisiko,
                 onValueChange = { viewModel.onDepotRisikoChanged(it) },
                 label = { Text("Depotrisiko") },
                 suffix = { Text("%") },
+                enabled = !uiState.isRisikoLocked,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Decimal,
                     imeAction = ImeAction.Done
