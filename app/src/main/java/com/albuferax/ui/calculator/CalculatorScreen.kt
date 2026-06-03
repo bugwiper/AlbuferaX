@@ -1,6 +1,7 @@
 package com.albuferax.ui.calculator
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -48,15 +50,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.albuferax.R
 import com.albuferax.domain.model.CalculationResult
 import com.albuferax.domain.model.DepotProfile
 import com.albuferax.domain.model.PriceStatus
+import com.albuferax.ui.theme.BrandOrange
 
 private fun formatPriceTimestamp(timestamp: Long): String {
     val cal = java.util.Calendar.getInstance().apply { timeInMillis = timestamp }
@@ -79,7 +87,27 @@ fun CalculatorScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("AlbuferaX") })
+            TopAppBar(
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painter = painterResource(R.drawable.ic_albuferax_mark),
+                            contentDescription = null,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = buildAnnotatedString {
+                                append("Albufera")
+                                withStyle(SpanStyle(color = BrandOrange, fontWeight = FontWeight.Bold)) {
+                                    append("X")
+                                }
+                            },
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            )
         }
     ) { innerPadding ->
         Column(
