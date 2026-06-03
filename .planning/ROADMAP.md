@@ -238,5 +238,5 @@ Phases execute in numeric order: 7 → 8
 | 4. Stock Search & Live Price | 3/3 | Complete | 2026-05-28 |
 | 5. Quote in History & Inline Edit | 2/2 | Complete | 2026-05-28 |
 | 6. Depot Risk Profiles | 4/4 | Complete | 2026-06-02 |
-| 7. Feature-Rückbau (UI & Navigation) | 2/2 | Complete   | 2026-06-02 |
+| 7. Feature-Rückbau (UI & Navigation) | 2/2 | Complete    | 2026-06-03 |
 | 8. Daten- & Room-Rückbau | 0/TBD | Not started | - |
