@@ -4,9 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.albuferax.data.local.prefs.IUserPreferencesManager
 import com.albuferax.data.remote.IQuoteRepository
-import com.albuferax.data.repository.ICalculationRepository
 import com.albuferax.domain.model.CalculationInput
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.domain.model.DepotProfile
 import com.albuferax.domain.model.PriceStatus
 import com.albuferax.domain.model.SearchResult
 import com.albuferax.domain.model.UserPrefs
@@ -22,13 +22,15 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-private fun Double.toPlainString() = toBigDecimal().stripTrailingZeros().toPlainString()
+// German-locale display: strip trailing zeros and use a comma decimal separator (WR-02),
+// matching the rest of the app and the comma-aware input parsing.
+private fun Double.toPlainString() =
+    toBigDecimal().stripTrailingZeros().toPlainString().replace('.', ',')
 
 @HiltViewModel
 class CalculatorViewModel @Inject constructor(
     private val strategy: CalculationStrategy,
     private val prefsManager: IUserPreferencesManager,
-    private val repository: ICalculationRepository,
     private val quoteRepository: IQuoteRepository
 ) : ViewModel() {
 
@@ -41,10 +43,18 @@ class CalculatorViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             prefsManager.prefsFlow.first().let { prefs ->
+                val profile = prefs.depotProfile
                 _uiState.update {
                     it.copy(
                         depotGroesse = prefs.depotSize.toPlainString(),
-                        depotRisiko = prefs.riskPercent.toPlainString()
+                        // Locked preset shows the preset percent; Freie Eingabe shows the stored risk.
+                        depotRisiko = if (profile.isLocked) {
+                            profile.riskPercent.toPlainString()
+                        } else {
+                            prefs.riskPercent.toPlainString()
+                        },
+                        depotProfile = profile,
+                        isRisikoLocked = profile.isLocked
                     )
                 }
                 recalculate()
@@ -80,29 +90,23 @@ class CalculatorViewModel @Inject constructor(
         persistPrefs()
     }
 
-    fun onSpeichernClicked() {
-        if (_uiState.value.result is CalculationResult.Success) {
-            _uiState.update { it.copy(showSaveInput = true) }
+    /**
+     * Selecting a depot profile (DEPOT-02/03): a preset overwrites + locks the Depotrisiko field
+     * with its percent; Freie Eingabe sets it to 0,0 and unlocks it. Always recalculates and
+     * persists the active profile so it survives a relaunch (DEPOT-04).
+     */
+    fun onDepotProfileSelected(profile: DepotProfile) {
+        _uiState.update {
+            it.copy(
+                depotProfile = profile,
+                isRisikoLocked = profile.isLocked,
+                // All branches use the profile's own percent: presets carry their value,
+                // FREIE_EINGABE carries 0.0 → "0" (DEPOT-03).
+                depotRisiko = profile.riskPercent.toPlainString()
+            )
         }
-    }
-
-    fun onSaveNameChanged(name: String) {
-        _uiState.update { it.copy(saveNameInput = name) }
-    }
-
-    fun saveCurrentCalculation(name: String) {
-        val result = _uiState.value.result as? CalculationResult.Success ?: return
-        val input = buildCurrentInput() ?: return
-        viewModelScope.launch {
-            repository.saveCalculation(name, input, result, symbol = _uiState.value.linkedSymbol)
-            _uiState.update {
-                it.copy(showSaveInput = false, saveNameInput = "", savedSnackbar = true)
-            }
-        }
-    }
-
-    fun onSnackbarShown() {
-        _uiState.update { it.copy(savedSnackbar = false) }
+        recalculate()
+        persistPrefs()
     }
 
     fun onSearchQueryChanged(query: String) {
@@ -173,15 +177,6 @@ class CalculatorViewModel @Inject constructor(
         }
     }
 
-    private fun buildCurrentInput(): CalculationInput? {
-        val state = _uiState.value
-        val kurs = state.kurs.parseLocaleDouble() ?: return null
-        val stop = state.stop.parseLocaleDouble() ?: return null
-        val depot = state.depotGroesse.parseLocaleDouble() ?: return null
-        val risiko = state.depotRisiko.parseLocaleDouble() ?: return null
-        return CalculationInput(kurs, stop, depot, risiko)
-    }
-
     private fun String.parseLocaleDouble(): Double? =
         this.trim().replace(',', '.').toDoubleOrNull()
 
@@ -209,7 +204,13 @@ class CalculatorViewModel @Inject constructor(
         val depot = state.depotGroesse.parseLocaleDouble() ?: return
         val risiko = state.depotRisiko.parseLocaleDouble() ?: return
         viewModelScope.launch {
-            prefsManager.save(UserPrefs(depotSize = depot, riskPercent = risiko))
+            prefsManager.save(
+                UserPrefs(
+                    depotSize = depot,
+                    riskPercent = risiko,
+                    depotProfile = state.depotProfile
+                )
+            )
         }
     }
 }

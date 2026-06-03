@@ -2,4 +2,11 @@
 <resources>
 
     <style name="Theme.AlbuferaX" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Branded launch screen (androidx.core:core-splashscreen) -->
+    <style name="Theme.AlbuferaX.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand_deep_blue</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.AlbuferaX</item>
+    </style>
 </resources>

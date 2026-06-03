@@ -1,6 +1,7 @@
 package com.albuferax.ui.calculator
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -20,27 +22,25 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,16 +50,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.albuferax.R
 import com.albuferax.domain.model.CalculationResult
+import com.albuferax.domain.model.DepotProfile
 import com.albuferax.domain.model.PriceStatus
-import com.albuferax.ui.history.HistoryBottomSheet
-import com.albuferax.ui.history.HistoryViewModel
+import com.albuferax.ui.theme.BrandOrange
 
 private fun formatPriceTimestamp(timestamp: Long): String {
     val cal = java.util.Calendar.getInstance().apply { timeInMillis = timestamp }
@@ -75,28 +80,35 @@ private fun formatPriceTimestamp(timestamp: Long): String {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CalculatorScreen(
-    onNavigateToDetail: (Long) -> Unit = {},
-    viewModel: CalculatorViewModel = hiltViewModel(),
-    historyViewModel: HistoryViewModel = hiltViewModel()
+    viewModel: CalculatorViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val focusManager = LocalFocusManager.current
-    val snackbarHostState = remember { SnackbarHostState() }
-    var showHistory by remember { mutableStateOf(false) }
-
-    // Show snackbar when savedSnackbar becomes true
-    LaunchedEffect(uiState.savedSnackbar) {
-        if (uiState.savedSnackbar) {
-            snackbarHostState.showSnackbar("Gespeichert ✓")
-            viewModel.onSnackbarShown()
-        }
-    }
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("AlbuferaX") })
-        },
-        snackbarHost = { SnackbarHost(snackbarHostState) }
+            TopAppBar(
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painter = painterResource(R.drawable.ic_albuferax_mark),
+                            contentDescription = null,
+                            modifier = Modifier.size(30.dp)
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = buildAnnotatedString {
+                                append("Albufera")
+                                withStyle(SpanStyle(color = BrandOrange, fontWeight = FontWeight.Bold)) {
+                                    append("X")
+                                }
+                            },
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                }
+            )
+        }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -237,7 +249,45 @@ fun CalculatorScreen(
 
             Spacer(Modifier.height(8.dp))
 
-            // Field 3: Depotgröße
+            // Field 3: Depot profile dropdown (DEPOT-01) — between Stop and Depotgröße
+            var depotMenuExpanded by remember { mutableStateOf(false) }
+            ExposedDropdownMenuBox(
+                expanded = depotMenuExpanded,
+                onExpandedChange = { depotMenuExpanded = it }
+            ) {
+                OutlinedTextField(
+                    value = uiState.depotProfile.label,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = { Text("Depot") },
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded = depotMenuExpanded)
+                    },
+                    singleLine = true,
+                    modifier = Modifier
+                        .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                        .fillMaxWidth()
+                )
+                DropdownMenu(
+                    expanded = depotMenuExpanded,
+                    onDismissRequest = { depotMenuExpanded = false },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    DepotProfile.entries.forEach { profile ->
+                        DropdownMenuItem(
+                            text = { Text(profile.label) },
+                            onClick = {
+                                viewModel.onDepotProfileSelected(profile)
+                                depotMenuExpanded = false
+                            }
+                        )
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(8.dp))
+
+            // Field 4: Depotgröße
             OutlinedTextField(
                 value = uiState.depotGroesse,
                 onValueChange = { viewModel.onDepotGroesseChanged(it) },
@@ -255,12 +305,13 @@ fun CalculatorScreen(
 
             Spacer(Modifier.height(8.dp))
 
-            // Field 4: Depotrisiko
+            // Field 5: Depotrisiko (greyed/disabled when a preset locks it, D-04)
             OutlinedTextField(
                 value = uiState.depotRisiko,
                 onValueChange = { viewModel.onDepotRisikoChanged(it) },
                 label = { Text("Depotrisiko") },
                 suffix = { Text("%") },
+                enabled = !uiState.isRisikoLocked,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Decimal,
                     imeAction = ImeAction.Done
@@ -296,57 +347,7 @@ fun CalculatorScreen(
                 }
             }
 
-            // Action buttons — shown only when result is Success
-            AnimatedVisibility(visible = isResultValid) {
-                Column {
-                    Spacer(Modifier.height(12.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Button(
-                            onClick = { viewModel.onSpeichernClicked() },
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text("Speichern")
-                        }
-                        OutlinedButton(
-                            onClick = { showHistory = true },
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text("Verlauf")
-                        }
-                    }
-                }
-            }
-
-            // Inline save name input
-            AnimatedVisibility(visible = uiState.showSaveInput) {
-                Column {
-                    Spacer(Modifier.height(8.dp))
-                    OutlinedTextField(
-                        value = uiState.saveNameInput,
-                        onValueChange = { viewModel.onSaveNameChanged(it) },
-                        label = { Text("Name") },
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(
-                            onDone = { viewModel.saveCurrentCalculation(uiState.saveNameInput) }
-                        ),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
         }
-    }
-
-    // History bottom sheet
-    if (showHistory) {
-        HistoryBottomSheet(
-            onDismiss = { showHistory = false },
-            onNavigateToDetail = onNavigateToDetail,
-            historyViewModel = historyViewModel
-        )
     }
 }
 

@@ -24,7 +24,7 @@ object AppModule {
         AppDatabase::class.java,
         "albuferax.db"
     )
-        .addMigrations(AppDatabase.MIGRATION_1_2)
+        .addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
         .build()
 
     @Provides
@@ -32,6 +32,6 @@ object AppModule {
     fun providesSavedCalculationDao(db: AppDatabase): SavedCalculationDao =
         db.savedCalculationDao()
 
-    // UserPreferencesManager and CalculationRepository use @Inject constructor + @Singleton
-    // so Hilt wires them automatically — no @Provides needed for those.
+    // UserPreferencesManager uses @Inject constructor + @Singleton
+    // so Hilt wires it automatically — no @Provides needed.
 }

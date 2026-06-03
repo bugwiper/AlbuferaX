@@ -1,58 +1,37 @@
 # Requirements: AlbuferaX
 
-**Defined:** 2026-05-25
+**Defined:** 2026-06-02
 **Core Value:** Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und bequemer als Excel, direkt beim Trading nutzbar.
 
-## v1 Requirements
+## Milestone v4 — Vereinfachung (Rückbau)
 
-### Calculation
+Dieser Milestone ist ein **reiner Rückbau**: bestehende Features werden entfernt, um die App auf den schnellen Kern-Use-Case (Positionsgröße rechnen) zu reduzieren. Es kommt keine neue Funktionalität hinzu.
 
-- [x] **CALC-01**: Nutzer kann aktuellen Kurs, individuellen Stop, Depotgröße (€) und Depotrisiko (%) eingeben
-- [x] **CALC-02**: App berechnet live (während der Eingabe) die empfohlene Anzahl Anteile: `shares = (depot × risiko%) / (kurs − stop)`
-- [x] **CALC-03**: App zeigt zusätzlich abgeleitete Werte an: Risikobetrag in € und Positionswert (Kurs × Anteile)
-- [x] **CALC-04**: App validiert Eingaben: Stop ≥ Kurs wird blockiert mit verständlicher Fehlermeldung; Division-by-zero wird abgefangen
+### Feature-Entfernung
 
-### Settings
+- [x] **SIMP-01**: Der "Speichern"-Button und die Speicher-Logik sind aus dem Calculator entfernt — eine Berechnung kann nicht mehr benannt/abgespeichert werden (ersetzt PERSIST-01).
+- [x] **SIMP-02**: Der "Verlauf"-Button und der Verlaufs-/History-Screen (Liste gespeicherter Berechnungen) existieren nicht mehr; es gibt keine Navigation mehr dorthin (ersetzt PERSIST-02).
+- [x] **SIMP-03**: Der Detail-Screen ist vollständig entfernt — inklusive Inline-Bearbeitung (ersetzt EDIT-01), "Kurs aktualisieren" im Detail (ersetzt QUOTE-06) und der Lösch-Funktion gespeicherter Berechnungen.
+- [x] **SIMP-04**: Die Teilen-Funktion (Android Share via `ACTION_SEND`) und die "In Zwischenablage kopieren"-Funktion sind entfernt (ersetzt SHARE-01, SHARE-02, SHARE-03).
 
-- [x] **SET-01**: App merkt sich die zuletzt verwendete Depotgröße und das zuletzt verwendete Depotrisiko und füllt sie beim nächsten Start automatisch vor
+### Daten- & Code-Rückbau
 
-### Persistence
+- [ ] **SIMP-05**: Es wird keine Berechnung mehr persistiert — die Symbol-Persistenz pro Berechnung (ersetzt QUOTE-05) und die Depot-Art-Persistenz pro Berechnung (ersetzt DEPOT-05) entfallen.
+- [ ] **SIMP-06**: Die Room-Datenbank ist vollständig entfernt: Entity (`SavedCalculationEntity`), DAO, `AppDatabase`, alle Migrationen und die Room-/KSP-Room-Dependency. Die App baut, startet und rechnet ohne Room.
 
-- [x] **PERSIST-01**: Nutzer kann eine abgeschlossene Berechnung unter einem individuellen Namen abspeichern
-- [x] **PERSIST-02**: Nutzer kann alle gespeicherten Berechnungen in einer scrollbaren Liste einsehen
+### Erhalt / Regression
 
-### Share
+Diese Fähigkeiten müssen nach dem Rückbau unverändert funktionieren (Regressions-Kriterien).
 
-- [x] **SHARE-01**: Nutzer kann eine gespeicherte Berechnung über die Android-Share-Funktion teilen (WhatsApp, Mail, Telegram, etc.)
-- [x] **SHARE-02**: Geteilter Text enthält alle Eingaben und das Ergebnis in vollständig formatierter, lesbarer Form
-- [x] **SHARE-03**: Nutzer kann eine gespeicherte Berechnung direkt in die Zwischenablage kopieren
+- [x] **KEEP-01**: Calculator-Kern bleibt voll funktionsfähig: Eingabe von Kurs/Stop/Depotgröße/Depotrisiko, Live-Berechnung der Anteile sowie Risikobetrag/Positionswert und Eingabe-Validierung (CALC-01..04).
+- [x] **KEEP-02**: Wertpapiersuche + Kursübernahme, Preis-Status-Indikator (Manuell/Synchronisiert/Veraltet) und der Kurs-Refresh-Button **im Calculator** bleiben funktionsfähig (QUOTE-01..04).
+- [x] **KEEP-03**: Das Depot-Dropdown mit Presets (Konservativ/Spekulativ/Hohes-Risiko) und "Freie Eingabe" inkl. Sperr-/Frei-Logik bleibt funktionsfähig (DEPOT-01..04).
+- [ ] **KEEP-04**: DataStore-Prefills (zuletzt genutzte Depotgröße, Depotrisiko und Depot-Art) funktionieren weiterhin und werden beim Start vorausgefüllt (SET-01, DEPOT-04).
 
-### Architecture
+## Future Requirements
 
-- [x] **ARCH-01**: Kalkulationslogik ist hinter einem Strategy-Interface abstrahiert, sodass neue Berechnungsmethoden ohne Änderungen am bestehenden Code hinzugefügt werden können
+Aus v3-Backlog übernommen, nicht in diesem Milestone:
 
-## v2 Requirements
-
-**Milestone:** v2 — Live-Kurse & Wertpapiersuche
-**Defined:** 2026-05-28
-
-### Quote / Kurslookup
-
-- [ ] **QUOTE-01**: Nutzer kann im Kalkulator-Screen nach einem Wertpapier suchen (Name oder Symbol, z.B. "Apple" oder "AAPL") und erhält eine Trefferliste mit Symbol, Name und Börsenplatz — via Yahoo Finance API (keine Registrierung)
-- [ ] **QUOTE-02**: Nutzer kann ein Suchergebnis auswählen; der aktuelle Kurs wird in das Preisfeld übernommen, das interne Symbol (z.B. `SAP.DE`) wird gespeichert. Das Preisfeld bleibt manuell editierbar.
-- [ ] **QUOTE-03**: Das Preisfeld zeigt einen Status-Indikator an: **Manuell** (kein Symbol / Wert nach Sync geändert) | **Synchronisiert** (Kurs aus API, ≤ 15 Min alt, Timestamp sichtbar) | **Veraltet** (Kurs aus API, > 15 Min alt, Timestamp + Warnung)
-- [ ] **QUOTE-04**: Ist ein Symbol im Kalkulator verknüpft, erscheint ein Refresh-Button um den Kurs erneut abzurufen und den Timestamp zu aktualisieren
-- [ ] **QUOTE-05**: Wird eine Berechnung gespeichert während ein Symbol verknüpft ist, wird das Symbol mit der Berechnung persistiert
-- [ ] **QUOTE-06**: In der Detailansicht einer gespeicherten Berechnung mit verknüpftem Symbol gibt es einen "Kurs aktualisieren"-Button, der den aktuellen Kurs abruft und die Berechnung aktualisiert
-
-### Edit / Nachträgliche Bearbeitung
-
-- [ ] **EDIT-01**: Nutzer kann in der Detailansicht einer gespeicherten Berechnung Name, Stop, Depotgröße und Depotrisiko nachträglich bearbeiten; die Ergebnisse werden live neu berechnet und gespeichert
-
-### Backlog (noch kein Milestone)
-
-- **PERSIST-V2-01**: ✅ Implementiert in Phase 3 (Lösch-Funktion mit Bestätigung)
-- **PERSIST-V2-02**: ✅ Implementiert in Phase 3 (Detailansicht)
 - **CALC-V2-01**: Anteile auf ganze Zahlen runden (Toggle für Broker ohne Fractional Shares)
 - **CALC-V2-02**: Risk/Reward-Ratio (Zielkurs eingeben → R:R-Ratio)
 - **CALC-V2-03**: Fixbetrag-Modus (absoluter Risikobetrag in € statt Depot+Risiko%)
@@ -63,14 +42,11 @@
 
 | Feature | Reason |
 |---------|--------|
-| Cloud-Sync / Konto-System | Nicht benötigt — lokale Nutzung reicht; erhöht Komplexität massiv |
-| Bearbeiten des Wertpapiersymbols per Freitext | Symbol nur per Suche wählbar — Tippfehler-Schutz und saubere API-Verknüpfung |
-| Automatische Hintergrund-Synchronisierung | Kein Background-Service; Nutzer triggert Kurs-Abruf manuell |
-| Kurs-Charts / historische Daten | Trading-App, kein Charting-Tool |
-| Portfolio-Tracking (mehrere Positionen gleichzeitig) | Außerhalb des Core Value |
-| Echtzeit-Streaming (WebSocket) | HTTP-Polling reicht für die Nutzungsfrequenz |
+| Speichern/Wiederherstellen einer einzelnen Berechnung ohne Liste | Bewusster Rückbau in v4 — Kern ist der schnelle Einmal-Rechner |
+| "Soft-Delete" / DB-Code im Projekt belassen | Nutzer wünscht vollständigen Rückbau inkl. Room-Dependency |
+| Export (CSV/PDF) als Ersatz für Teilen | Teilen wird ersatzlos entfernt, kein Export gewünscht |
+| Cloud-Sync / Konto-System | Nicht benötigt — lokale Nutzung reicht |
 | iOS-Version | Nur Android |
-| Play Store Veröffentlichung | Sideloading via Android Studio reicht für den Nutzer |
 
 ## Traceability
 
@@ -78,21 +54,27 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CALC-01 | Phase 2 | Complete |
-| CALC-02 | Phase 2 | Complete |
-| CALC-03 | Phase 2 | Complete |
-| CALC-04 | Phase 2 | Complete |
-| SET-01 | Phase 2 | Complete |
-| PERSIST-01 | Phase 3 | Complete |
-| PERSIST-02 | Phase 3 | Complete |
-| SHARE-01 | Phase 3 | Complete |
-| SHARE-02 | Phase 3 | Complete |
-| SHARE-03 | Phase 3 | Complete |
-| ARCH-01 | Phase 1 | Complete |
-| QUOTE-01 | Phase 4 | Pending |
-| QUOTE-02 | Phase 4 | Pending |
-| QUOTE-03 | Phase 4 | Pending |
-| QUOTE-04 | Phase 4 | Pending |
-| QUOTE-05 | Phase 4 | Pending |
-| QUOTE-06 | Phase 5 | Pending |
-| EDIT-01 | Phase 5 | Pending |
+| SIMP-01 | Phase 7 | Complete |
+| SIMP-02 | Phase 7 | Complete |
+| SIMP-03 | Phase 7 | Complete |
+| SIMP-04 | Phase 7 | Complete |
+| SIMP-05 | Phase 8 | Pending |
+| SIMP-06 | Phase 8 | Pending |
+| KEEP-01 | Phase 7 | Complete |
+| KEEP-02 | Phase 7 | Complete |
+| KEEP-03 | Phase 7 | Complete |
+| KEEP-04 | Phase 8 | Pending |
+
+**Coverage:**
+
+- v4 requirements: 10 total
+- Mapped to phases: 10 ✓
+- Unmapped: 0
+
+Notes:
+
+- KEEP-01..03 are anchored to Phase 7 (UI/feature removal is what most threatens the calculator core, search, price status and depot dropdown). KEEP-04 is anchored to Phase 8 (DataStore prefills must survive the Room teardown). All four KEEP criteria are full-app regression gates and should be re-verified at the end of Phase 8 as well.
+
+---
+*Requirements defined: 2026-06-02*
+*Last updated: 2026-06-02 — roadmap created (v4 mapped to Phases 7–8)*
