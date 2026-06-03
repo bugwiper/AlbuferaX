@@ -53,6 +53,20 @@ Blitzschnelle Positionsgrößenberechnung auf dem Smartphone — schneller und b
 
 > Validated in Phase 6: Depot Risk Profiles. Shipped 2026-06-02 — unit suite 58/58 green, `assembleDebug` clean, Room v3 schema (`3.json`) committed and verified, all 6 HUMAN-UAT scenarios PASS.
 
+### Validated (Milestone v4 Phase 7 — UI/Navigation-Rückbau, 2026-06-03)
+
+- [x] Speichern-Button, Speicher-UI und Save-Logik im ViewModel vollständig entfernt (SIMP-01, SIMP-02)
+- [x] Verlauf-Button und HistoryBottomSheet entfernt; ui/history/ gelöscht (SIMP-02)
+- [x] Detail-Screen entfernt; ui/detail/ gelöscht; kein ACTION_SEND- oder Clipboard-Code mehr (SIMP-03, SIMP-04)
+- [x] NavHost auf einziges Calculator-Ziel reduziert; kein DetailRoute, kein composable<DetailRoute> (SIMP-03)
+- [x] CalculatorViewModel entkoppelt von ICalculationRepository; nur noch 3 Abhängigkeiten (strategy, prefsManager, quoteRepository) (SIMP-01)
+- [x] ICalculationRepository + CalculationRepository vollständig gelöscht; data/repository/ entfernt (D-02)
+- [x] Tote Save-Tests gelöscht; CalculatorViewModelTest auf 3-Arg-Konstruktor angepasst (D-08)
+- [x] Calculator-Kern (Suche, Preis-Status, Depot-Dropdown, Berechnung) unverändert erhalten (KEEP-01..03)
+- [x] Phase-8-Room-Artefakte (AppDatabase, DAO, Entity, Migrationen, Schemas) bewusst erhalten (D-04)
+
+> Validated in Phase 7: Feature-Rückbau UI & Navigation. 2026-06-03 — 11/11 automated must-haves verified; 3 runtime items human-approved.
+
 ### Out of Scope
 
 - Cloud-Sync / Konto-System — nicht benötigt, lokale Nutzung reicht
